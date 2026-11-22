@@ -16,6 +16,9 @@
 
 #include "GLSL.h"
 
+// INCLUDE ORDER MATTERS! INCLUDE THIS AS FAR DOWN AS POSSIBLE!!!
+#include "Camera.hpp"
+
 int CheckGLErrors(const char *s)
 {
     int errCount = 0;
@@ -35,21 +38,10 @@ int main(void)
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 
-    /* Create a windowed mode window and its OpenGL context */
-    int winWidth = 1000;
-    float aspectRatio = 1.0; // 16.0 / 9.0; // winWidth / (float)winHeight;
-    int winHeight = winWidth / aspectRatio;
-
-    GLFWwindow* window = glfwCreateWindow(winWidth, winHeight, "GLFW Example", NULL, NULL);
-    if (!window) {
-        std::cerr << "GLFW did not create a window!" << std::endl;
-
-        glfwTerminate();
-        return -1;
-    }
+    OGLCamera camera = OGLCamera(1000, 1, 15.0 / 2.0);
 
     /* Make the window's context current */
-    glfwMakeContextCurrent(window);
+    glfwMakeContextCurrent(camera.get_window());
 
     glewExperimental = GL_TRUE;
     GLenum err=glewInit();
@@ -67,25 +59,7 @@ int main(void)
     glDepthFunc(GL_LESS);
     glClearColor(0.125, 0.125, 0.125, 1.0);
 
-    int fb_width, fb_height;
-    glfwGetFramebufferSize(window, &fb_width, &fb_height);
-    glViewport(0, 0, fb_width, fb_height);
-
-    // Need to set a projection matrix that fits the aspect ratio set
-    // by the window frame.
-    //
-    // The ortho parameters, in order: left, right, bottom, top, zNear, zFar
-    float halfWidth = 15.0 / 2.0;
-    float halfHeight = halfWidth / aspectRatio;
-
-    float left = -halfWidth, right = halfWidth;
-    float top = halfHeight, bottom = -halfHeight;
-    float near = 0.1f, far = 100.0f;
-
-    glm::mat4 M_ortho = glm::ortho(left, right, bottom, top, near, far);
-
-    // Create linear projection matrix as well
-    glm::mat4 M_persp = glm::perspective(glm::radians(20.0f), aspectRatio, near, far);
+    camera.init_glViewport();
 
     GLint major_version;
     glGetIntegerv(GL_MAJOR_VERSION, &major_version);
@@ -153,11 +127,11 @@ int main(void)
     viewMatrixID = shader.createUniform( "viewMatrix" );
     modelMatrixID = shader.createUniform("modelMatrix");
 
-    glm::vec3 m_pos(0,0,25), m_viewDir(0,0,-1);
-    glm::vec3 m_U(1,0,0), m_V(0,1,0), m_W(0,0,1);
+    glm::vec3 m_pos = camera.pos(), m_viewDir = camera.viewdir();
+    glm::vec3 m_U = camera.U(), m_V = camera.V(), m_W = camera.W();
 
     /* Loop until the user closes the window */
-    while (!glfwWindowShouldClose(window))
+    while (!glfwWindowShouldClose(camera.get_window()))
     {
         endFrameTime = glfwGetTime();
         timeDiff = endFrameTime - startFrameTime;
@@ -174,7 +148,7 @@ int main(void)
         shader.activate();
 
         // copy from the host to the device the view matrix and the projection matrix
-        glUniformMatrix4fv(projMatrixID, 1, GL_FALSE, glm::value_ptr( M_persp ));
+        glUniformMatrix4fv(projMatrixID, 1, GL_FALSE, glm::value_ptr( *camera.get_persp()));
         glUniformMatrix4fv(viewMatrixID, 1, GL_FALSE, glm::value_ptr( M_view ));
         glUniformMatrix4fv(modelMatrixID, 1, GL_FALSE, glm::value_ptr(M_model));
 
@@ -184,7 +158,7 @@ int main(void)
         shader.deactivate();
 
         // Swap the front and back buffers
-        glfwSwapBuffers(window);
+        glfwSwapBuffers(camera.get_window());
 
         /* Poll for and process events */
         glfwPollEvents();
@@ -192,19 +166,19 @@ int main(void)
         float moveRatePerFrame = 2.0f;
         float deltaMovePerFrame = moveRatePerFrame * timeDiff;
 
-        if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {m_pos = m_pos - m_V * deltaMovePerFrame;}
-        if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) {m_pos = m_pos + m_U * deltaMovePerFrame;}
-        if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {m_pos = m_pos + m_V * deltaMovePerFrame;}
-        if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) {m_pos = m_pos - m_U * deltaMovePerFrame;}
-        if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS) {m_pos = m_pos - m_W * deltaMovePerFrame;}
-        if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS) {m_pos = m_pos + m_W * deltaMovePerFrame;}
+        if (glfwGetKey(camera.get_window(), GLFW_KEY_W) == GLFW_PRESS) {m_pos = m_pos - m_V * deltaMovePerFrame;}
+        if (glfwGetKey(camera.get_window(), GLFW_KEY_A) == GLFW_PRESS) {m_pos = m_pos + m_U * deltaMovePerFrame;}
+        if (glfwGetKey(camera.get_window(), GLFW_KEY_S) == GLFW_PRESS) {m_pos = m_pos + m_V * deltaMovePerFrame;}
+        if (glfwGetKey(camera.get_window(), GLFW_KEY_D) == GLFW_PRESS) {m_pos = m_pos - m_U * deltaMovePerFrame;}
+        if (glfwGetKey(camera.get_window(), GLFW_KEY_Q) == GLFW_PRESS) {m_pos = m_pos - m_W * deltaMovePerFrame;}
+        if (glfwGetKey(camera.get_window(), GLFW_KEY_E) == GLFW_PRESS) {m_pos = m_pos + m_W * deltaMovePerFrame;}
 
-        if (glfwGetKey(window, GLFW_KEY_T) == GLFW_PRESS) {
+        if (glfwGetKey(camera.get_window(), GLFW_KEY_T) == GLFW_PRESS) {
         std::cout << "fps: " << 1.0 / timeDiff << std::endl;
         }
 
-        if (glfwGetKey( window, GLFW_KEY_ESCAPE ) == GLFW_PRESS) {
-            glfwSetWindowShouldClose(window, 1);
+        if (glfwGetKey( camera.get_window(), GLFW_KEY_ESCAPE ) == GLFW_PRESS) {
+            glfwSetWindowShouldClose(camera.get_window(), 1);
         }
     }
 

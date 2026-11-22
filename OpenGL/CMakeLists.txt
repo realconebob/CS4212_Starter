@@ -3,6 +3,7 @@ include_directories(${CMAKE_SOURCE_DIR}/src)
 add_executable (glfwExample
   glfwExample.cpp
   GLSL.cpp GLSL.h
+  Camera.hpp
 )
 
 target_link_libraries (glfwExample

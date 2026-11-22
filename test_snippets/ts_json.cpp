@@ -29,14 +29,14 @@ int main(int argc, char *argv[]) {
     SceneParser_JSON(loader).parseFileData("../../sceneData/scenes_A/spheres_1M.json");
     loader->finalize();
 
-    auto camera = loader->makeCamera(1, 1000);   // aspect, image width
-    camera.samplegrid = 4;
+    auto camera = loader->makeCamera(1, 10000);   // aspect, image width
+    camera.samplegrid = 8;
 
     auto fb = FB3D{(std::size_t)camera.get_iwidth(), (std::size_t)camera.get_iheight()};
     fb.clear();
 
     camera.rendertobuffer(fb, [&world, &camera](const RayX<double, 3>& r) {
-        return camera.raycolor(world, r, Interval<double>::camera(), 5);
+        return camera.raycolor(world, r, Interval<double>::camera(), 25);
     });
 
     PNGRenderer<double>(fb, "out.png").render(true);
