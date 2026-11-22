@@ -38,7 +38,7 @@ int main(void)
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 
-    OGLCamera camera = OGLCamera(1000, 1, 15.0 / 2.0);
+    OGLCamera camera = OGLCamera();
 
     /* Make the window's context current */
     glfwMakeContextCurrent(camera.get_window());
@@ -76,10 +76,10 @@ int main(void)
     // this is the actual triangle data that will be copied to
     // the GPU memory
     std::vector<float> host_VertexBuffer{
-        // pos                  // color
-        -3.0f, -3.0f, 0.0f,     1.0f, 0.0f, 0.0f,
-         3.0f, -3.0f, 0.0f,     1.0f, 1.0f, 0.0f,
-         1.5f,  3.0f, 0.0f,     1.0f, 0.0f, 1.0f
+        // pos               // normal
+        -3.0f, -3.0f, 0.0f,  0.0f, 0.0f, 1.0f,
+        3.0f, -3.0f, 0.0f,   0.0f, 0.0f, 1.0f,
+        1.5f, 3.0f, 0.0f,    0.0f, 0.0f, 1.0f
     };
 
     int numBytes = host_VertexBuffer.size() * sizeof(float);
@@ -116,8 +116,8 @@ int main(void)
     /** Make a shader */
     // Create a shader using my GLSLObject class
     sivelab::GLSLObject shader;
-    shader.addShader( "./OpenGL/shaders/vertexShader_withMatrixTransformation.glsl", sivelab::GLSLObject::VERTEX_SHADER );
-    shader.addShader( "./OpenGL/shaders/fragmentShader_color.glsl", sivelab::GLSLObject::FRAGMENT_SHADER );
+    shader.addShader( "./OpenGL/shaders/vertex_normals.glsl", sivelab::GLSLObject::VERTEX_SHADER );
+    shader.addShader( "./OpenGL/shaders/fragment_normals.glsl", sivelab::GLSLObject::FRAGMENT_SHADER );
     // Run the example program from the project source or it won't find these shaders
     shader.createProgram();
 
@@ -129,6 +129,23 @@ int main(void)
 
     glm::vec3 m_pos = camera.pos(), m_viewDir = camera.viewdir();
     glm::vec3 m_U = camera.U(), m_V = camera.V(), m_W = camera.W();
+
+    glm::vec3 lightPos(4.0f, 4.0f, 5.0f);
+
+
+    /// Setting up uniforms
+    GLuint normalMatrixID = shader.createUniform("normalMatrix");
+    GLuint lightPosID     = shader.createUniform("lightPos");
+    GLuint lightColorID   = shader.createUniform("lightColor");
+    GLuint viewPosID      = shader.createUniform("viewPos");
+    GLuint diffuseID      = shader.createUniform("diffuseColor");
+    GLuint specularID     = shader.createUniform("specularColor");
+    GLuint shininessID    = shader.createUniform("shininess");
+    GLuint ambientID      = shader.createUniform("ambient");
+    GLuint modeID         = shader.createUniform("shadingMode");
+
+    int shadingMode = 1; // 1 = Lambertian, 2 = Blinn-Phong
+    bool pressed = false;
 
     /* Loop until the user closes the window */
     while (!glfwWindowShouldClose(camera.get_window()))
@@ -152,6 +169,20 @@ int main(void)
         glUniformMatrix4fv(viewMatrixID, 1, GL_FALSE, glm::value_ptr( M_view ));
         glUniformMatrix4fv(modelMatrixID, 1, GL_FALSE, glm::value_ptr(M_model));
 
+
+        /// Shader transforms
+        glm::mat3 M_normal = glm::transpose(glm::inverse(glm::mat3(M_model)));
+        glUniformMatrix3fv(normalMatrixID, 1, GL_FALSE, glm::value_ptr(M_normal));
+
+        glUniform3fv(lightPosID, 1, glm::value_ptr(lightPos));
+        glUniform3f(lightColorID, 1.0f, 1.0f, 1.0f);
+        glUniform3fv(viewPosID, 1, glm::value_ptr(m_pos));   // updates as WASD moves the camera
+        glUniform3f(diffuseID, 0.8f, 0.3f, 0.3f);
+        glUniform3f(specularID, 1.0f, 1.0f, 1.0f);
+        glUniform1f(shininessID, 32.0f);
+        glUniform3f(ambientID, 0.05f, 0.05f, 0.05f);
+        glUniform1i(modeID, shadingMode);
+
         glBindVertexArray(m_VAO);
         glDrawArrays(GL_TRIANGLES, 0, 3);
         glBindVertexArray(0);
@@ -172,6 +203,12 @@ int main(void)
         if (glfwGetKey(camera.get_window(), GLFW_KEY_D) == GLFW_PRESS) {m_pos = m_pos - m_U * deltaMovePerFrame;}
         if (glfwGetKey(camera.get_window(), GLFW_KEY_Q) == GLFW_PRESS) {m_pos = m_pos - m_W * deltaMovePerFrame;}
         if (glfwGetKey(camera.get_window(), GLFW_KEY_E) == GLFW_PRESS) {m_pos = m_pos + m_W * deltaMovePerFrame;}
+
+        if(glfwGetKey(camera.get_window(), GLFW_KEY_F) == GLFW_PRESS && !pressed) {
+            shadingMode = (shadingMode % 3) + 1;
+            pressed = true;
+        }
+        if(!(glfwGetKey(camera.get_window(), GLFW_KEY_F) == GLFW_PRESS)) {pressed = false;}
 
         if (glfwGetKey(camera.get_window(), GLFW_KEY_T) == GLFW_PRESS) {
         std::cout << "fps: " << 1.0 / timeDiff << std::endl;

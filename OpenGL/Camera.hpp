@@ -24,7 +24,7 @@ class OGLCamera {
     int window_width_, plane_width_;
     float aspect_ratio_, fovy_;
 
-    int fb_width_, fb_height_;
+    int fb_width_ = 0, fb_height_ = 0;
 
     glm::vec3 pos_ = glm::vec3(0,0,25), viewdir_ = glm::vec3(0,0,-1);
     glm::vec3 U_ = glm::vec3(1,0,0), V_ = glm::vec3(0,1,0), W_ = glm::vec3(0,0,1);
