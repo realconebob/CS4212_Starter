@@ -34,10 +34,35 @@ class OGLCamera {
 
     public:
     OGLCamera(int winwidth = 1000, float aspect = 1.0, int plane_width = static_cast<int>(15.0 / 2.0), float fovy = glm::radians(20.0f)):
-        window_width_(winwidth), aspect_ratio_(aspect), plane_width_(plane_width), fovy_(fovy) {
+        window_width_(winwidth), aspect_ratio_(aspect), plane_width_(plane_width), fovy_(fovy), window_(nullptr) {
         ortho_ = std::make_unique<glm::mat4>(glm::ortho(left(), right(), bottom(), top(), near(), far()));
         persp_ = std::make_unique<glm::mat4>(glm::perspective(fovy_, aspect_ratio_, near(), far()));
+    }
 
+    // Wrote this to provide a camera to a renderer, but that caused issues with things being called before they should, so I'm not bothering anymore
+    OGLCamera(OGLCamera&& other) {
+        window_width_ = other.window_width_, plane_width_ = other.plane_width_;
+        aspect_ratio_ = other.aspect_ratio_, fovy_ = other.fovy_;
+
+        fb_width_ = other.fb_width_, fb_height_ = other.fb_height_;
+
+        pos_ = other.pos_, viewdir_ = other.viewdir_;
+        U_ = other.U_, V_ = other.V_, W_ = other.W_;
+
+        window_ = other.window_;
+
+        ortho_ = std::move(other.ortho_);
+        persp_ = std::move(other.persp_);
+    }
+
+    void init_glViewport() {
+        if(!window_) throw std::logic_error("Window has not been initialized");
+        glfwGetFramebufferSize(window_, &fb_width_, &fb_height_);
+        glViewport(0, 0, fb_width_, fb_height_);
+    }
+
+    void init_window() {
+        if(window_) return;
         window_ = glfwCreateWindow(windowWidth(), windowHeight(), "GLFW Example", NULL, NULL);
         if (!window_) {
             std::cerr << "GLFW did not create a window!" << std::endl;
@@ -45,12 +70,6 @@ class OGLCamera {
             glfwTerminate();
             exit(-1);
         }
-    }
-
-    void init_glViewport() {
-        if(!window_) throw std::logic_error("Window has not been initialized");
-        glfwGetFramebufferSize(window_, &fb_width_, &fb_height_);
-        glViewport(0, 0, fb_width_, fb_height_);
     }
 
     const GLFWwindow* get_window() const {return window_;}

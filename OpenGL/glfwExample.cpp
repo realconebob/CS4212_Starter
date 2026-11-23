@@ -1,6 +1,3 @@
-#include "cwrender/Helpers.hpp"
-
-#include <cstdlib>
 #include <glm/ext/matrix_clip_space.hpp>
 #include <glm/trigonometric.hpp>
 #include <iostream>
@@ -16,7 +13,8 @@
 
 #include "GLSL.h"
 
-// INCLUDE ORDER MATTERS! INCLUDE THIS AS FAR DOWN AS POSSIBLE!!!
+// INCLUDE ORDER MATTERS! INCLUDE THESE AS FAR DOWN AS POSSIBLE!!!
+#include "Renderer.hpp"
 #include "Camera.hpp"
 
 int CheckGLErrors(const char *s)
@@ -25,47 +23,25 @@ int CheckGLErrors(const char *s)
     return errCount;
 }
 
-int main(void)
-{
-    /* Initialize the library */
-    if (!glfwInit()) {
-        exit (-1);
-    }
-    // throw std::runtime_error("Error! initialization of glfw failed!");
-
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+int main(void) {
+    OGLRenderer renderer = OGLRenderer();
+    renderer.init_opengl();
 
     OGLCamera camera = OGLCamera();
+    camera.init_window();
 
     /* Make the window's context current */
     glfwMakeContextCurrent(camera.get_window());
 
     glewExperimental = GL_TRUE;
-    GLenum err=glewInit();
-    if(err != GLEW_OK) {
-        std::cerr <<"GLEW Error! glewInit failed, exiting."<< std::endl;
-        exit(EXIT_FAILURE);
-    }
-
-    const GLubyte* renderer = glGetString (GL_RENDERER);
-    const GLubyte* version = glGetString (GL_VERSION);
-    std::cout << "Renderer: " << renderer << std::endl;
-    std::cout << "OpenGL version supported: " << version << std::endl;
+    renderer.init_glew();
+    renderer.print_renderversion();
 
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LESS);
-    glClearColor(0.125, 0.125, 0.125, 1.0);
+    renderer.setClearColor({0.125, 0.125, 0.125, 1.0});
 
     camera.init_glViewport();
-
-    GLint major_version;
-    glGetIntegerv(GL_MAJOR_VERSION, &major_version);
-    std::cout << "GL_MAJOR_VERSION: " << major_version << std::endl;
-
-    double timeDiff = 0.0, startFrameTime = 0.0, endFrameTime = 0.0;
 
     /** Create the storage necessary for the first triangle */
     // create a Vertex Array Buffer to hold our triangle data
@@ -79,7 +55,11 @@ int main(void)
         // pos               // normal
         -3.0f, -3.0f, 0.0f,  0.0f, 0.0f, 1.0f,
         3.0f, -3.0f, 0.0f,   0.0f, 0.0f, 1.0f,
-        1.5f, 3.0f, 0.0f,    0.0f, 0.0f, 1.0f
+        1.5f, 3.0f, 0.0f,    0.0f, 0.0f, 1.0f,
+
+        -1.0f, 1.0f, 0.0f,  0.0f, 0.0f, 1.0f,
+        1.0f, -1.0f, 0.0f,   0.0f, 0.0f, 1.0f,
+        0.0f, 1.0f, 0.0f,    0.0f, 0.0f, 1.0f
     };
 
     int numBytes = host_VertexBuffer.size() * sizeof(float);
@@ -148,6 +128,7 @@ int main(void)
     bool pressed = false;
 
     /* Loop until the user closes the window */
+    double timeDiff = 0.0, startFrameTime = 0.0, endFrameTime = 0.0;
     while (!glfwWindowShouldClose(camera.get_window()))
     {
         endFrameTime = glfwGetTime();
