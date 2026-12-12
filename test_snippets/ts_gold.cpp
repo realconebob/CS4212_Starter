@@ -1,5 +1,5 @@
+#define _GNU_SOURCE 1 // must come before any include to have an effect
 #include "cwrender/BaseTypes/RayXFact.hpp"
-#define _GNU_SOURCE 1
 
 #include "cwrender/CWRender.hpp"
 #include "SceneLoader.hpp"
@@ -143,8 +143,9 @@ int main(int argc, char *argv[]) {
     auto fb = Framebuffer<double, 3>{(std::size_t)camera.get_iwidth(), (std::size_t)camera.get_iheight()};
 
     for(int i = 0; i < STATIC_ARRLEN(factories); i++) {
-        camera.rendertobuffer(fb, [&world, &camera, &args, &i](const RayX<double, 3>& r) {
-            camera.rayfact = factories[i].factory;
+        // Set once per image. Assigning it inside the lambda wrote to the shared camera from every OpenMP thread
+        camera.rayfact = factories[i].factory;
+        camera.rendertobuffer(fb, [&world, &camera, &args](const RayX<double, 3>& r) {
             return camera.raycolor(world, r, Interval<double>::camera(), args.recursion_depth);
         });
 

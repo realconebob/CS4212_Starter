@@ -39,7 +39,7 @@ class HitRecord {
 
     VecX<T, X> point_{}, normal_{};
     T t_{NAN};
-    const Material<T, X>* mat_; // Borrowing pointer, not owning. May get replaced with borrowing pointer to Renderable
+    const Material<T, X>* mat_ = nullptr; // Borrowing pointer, not owning. May get replaced with borrowing pointer to Renderable
     bool front_face_{};
     bool override_atten_{};
 

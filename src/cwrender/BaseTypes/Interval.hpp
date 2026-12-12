@@ -28,7 +28,6 @@ class Interval {
     Interval(): min(-std::numeric_limits<T>::infinity()), max(std::numeric_limits<T>::infinity()) {}
     Interval(T lo, T hi): min(lo), max(hi) {
         if (hi < lo) {
-            hi = 0; lo = 0;
             std::ostringstream err;
             err << "High bound (" << hi << ") is less than low bound (" << lo << ")";
             throw std::out_of_range(err.str());
@@ -36,13 +35,18 @@ class Interval {
     }
 
     Interval operator-() const {return Interval<T>{-max, -min};}
-    Interval& operator-() {std::swap(-min, -max); return *this;}
 
     T size() const {return max - min;}
     bool contains(T x) const {return min <= x && x <= max;}
     bool surrounds(T x) const {return min < x && x < max;}
 
-    static Interval<T> empty() {return Interval<T>(std::numeric_limits<T>::infinity(), -std::numeric_limits<T>::infinity());}
+    /// An interval containing nothing (min > max). Built field by field because the checked constructor rejects min > max
+    static Interval<T> empty() {
+        Interval<T> res;
+        res.min = std::numeric_limits<T>::infinity();
+        res.max = -std::numeric_limits<T>::infinity();
+        return res;
+    }
     static Interval<T> universe() {return Interval<T>(-std::numeric_limits<T>::infinity(), std::numeric_limits<T>::infinity());}
     static Interval<T> camera() {return Interval<T>(0.001, std::numeric_limits<T>::infinity());}
 };

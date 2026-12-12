@@ -113,11 +113,12 @@ class VecX {
             return sum;
         }
 
+        /// True only if every component is near zero
         bool near_zero() const {
             for(int i = 0; i < X; i++) {
-                if (std::abs(vals_[i]) < std::numeric_limits<T>::epsilon() * 5) return true;
+                if (std::abs(vals_[i]) >= std::numeric_limits<T>::epsilon() * 5) return false;
             }
-            return false;
+            return true;
         }
 
         VecX<T, X>& clamp(T lo, T hi) {
@@ -287,7 +288,8 @@ inline VecX<T, X> linetr(const VecX<T, X>& v, const T& oldl, const T& oldh, cons
 
 template<Floating T, std::size_t X>
 inline T anglbetw(const VecX<T, X>& a, const VecX<T, X>& b) {
-    return std::acos(dot(a, b) / (a.length() * b.length()));
+    // Rounding can push the cosine slightly outside [-1, 1], which makes acos return NaN
+    return std::acos(clamp_<T>(dot(a, b) / (a.length() * b.length()), T(-1), T(1)));
 }
 
 template<Floating T, std::size_t X>

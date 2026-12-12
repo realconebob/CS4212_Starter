@@ -44,9 +44,9 @@ TEST_CASE( "Generic Vector (VecX<double, 3>) Reverse Multiplication" ) {
 }
 
 TEST_CASE( "Generic Vector (VecX<double, 3>) Scalar Division" ) {
-    REQUIRE_DIFF(v3[2] / 5, 6.0, epsilon);
-    REQUIRE_DIFF(v2[2] / 5, 0.6, epsilon);
-    REQUIRE_DIFF(v1[2] / 5, 0.06, epsilon);
+    REQUIRE_DIFF((v3 / 5.0)[2], 6.0, epsilon);
+    REQUIRE_DIFF((v2 / 5.0)[2], 0.6, epsilon);
+    REQUIRE_DIFF((v1 / 5.0)[2], 0.06, epsilon);
 }
 
 TEST_CASE( "Generic Vector (VecX<double, 3>) Negation" ) {

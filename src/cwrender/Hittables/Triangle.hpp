@@ -13,10 +13,12 @@
 #define CS4212_GRAPHICS_TRIANGLE__14195264447411__
 
 #include "cwrender/Helpers.hpp"
+#include "cwrender/Hittables/BoundingBox.hpp"
 #include "cwrender/Hittables/Hittable.hpp"
 #include "cwrender/BaseTypes/RayX.hpp"
 
 #include <limits>
+#include <memory>
 
 namespace cwrender {
 
