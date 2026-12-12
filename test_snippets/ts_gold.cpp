@@ -1,3 +1,4 @@
+#include "cwrender/BaseTypes/RayXFact.hpp"
 #define _GNU_SOURCE 1
 
 #include "cwrender/CWRender.hpp"
@@ -10,6 +11,8 @@
 #include <string>
 
 using namespace cwrender;
+
+#define STATIC_ARRLEN(arr) (sizeof((arr))/sizeof((arr)[0]))
 
 #define ERRNEXIT(status, fmt, ...) \
     do { \
@@ -45,8 +48,21 @@ static error_t parser_fn(int key, char *arg, struct argp_state *state) {
         case ARGP_KEY_ARG: argp_error(state, "non-option arguments are not allowed"); break;
         case ARGP_KEY_END:
         if(state->arg_num) argp_error(state, "non-option arguments are not allowed");
+
         if(!args->scene_path) argp_error(state, "input scene not specified");
         if(!args->output_path) argp_error(state, "output path not specified");
+
+        // Need to check that something which would give the image a height is set
+        if(!args->iwidth) argp_error(state, "image width not set");
+        if(args->iwidth < 0) args->iwidth *= -1;
+
+        if(args->iheight && (!args->aspect && !args->focal_depth && !args->sensor_height)) args->aspect = ((double)args->iwidth / (double)args->iheight);
+        // if(args->focal_depth && args->sensor_height) args->aspect = /* calculate aspect from these dimensions */;
+        if(!args->iheight && !args->aspect && !args->focal_depth && !args->sensor_height) argp_error(state, "no option that would update image height was set (-h OR -a OR -f && -H)");
+
+        if(args->samplegrid < 0) args->samplegrid *= -1;
+        if(args->recursion_depth < 0) args->recursion_depth *= -1;
+        if(args->vfov < 0) args->vfov *= -1;
         break;
 
         default: return ARGP_ERR_UNKNOWN;
@@ -81,16 +97,38 @@ const static struct argp parser_st {
 #define PARSEARGS(input) \
     do { \
         error_t apres = argp_parse(&parser_st, argc, argv, 0, NULL, (void*)(&(input))); \
-        if(apres) ERRNEXIT(1, "<ts_gold::PARSEARGS> ERROR: Encountered error while parsing inputs\n",); \
+        if(apres) ERRNEXIT(1, "<ts_gold::PARSEARGS> ERROR: Encountered error while parsing inputs\n"); \
     } while(0)
 
 #pragma endregion
 
+struct rfact {
+    RayXFactory<double, 3> factory;
+    std::string filepfx;
+};
+
+static const struct rfact factories[]{
+    {RayXFactory<double, 3>{RayXFactory<double, 3>::LINEAR}, "linear_"},
+    {RayXFactory<double, 3>{RayXFactory<double, 3>::PARABOLIC}, "parabolic_"},
+    {RayXFactory<double, 3>{RayXFactory<double, 3>::SINE}, "sine_"},
+    {RayXFactory<double, 3>{RayXFactory<double, 3>::GENERIC}, "generic_"},
+};
+
 int main(int argc, char *argv[]) {
     struct passed args{
+        /// NOTE: C++ is annoying and requires that everything be initialized in order, even if you're using the .<field-name> notation. Items left commented out are preserved for reference
+
+        // .aspect,
+        .vfov = 20,
+        // .focal_depth,
+        // .sensor_height,
+        .gamma = 2.2,
         .iwidth = 2500,
+        // .iheight,
         .samplegrid = 8,
-        .recursion_depth = 5
+        .recursion_depth = 5,
+        // .scene_path,
+        // .output_path
     };
     PARSEARGS(args);
 
@@ -103,16 +141,15 @@ int main(int argc, char *argv[]) {
     camera.samplegrid = args.samplegrid;
 
     auto fb = Framebuffer<double, 3>{(std::size_t)camera.get_iwidth(), (std::size_t)camera.get_iheight()};
-    fb.clear();
 
-    // TODO: Render the image several times using different rays each time
-    // Start loop
-    camera.rendertobuffer(fb, [&world, &camera, &args](const RayX<double, 3>& r) {
-        return camera.raycolor(world, r, Interval<double>::camera(), args.recursion_depth);
-    });
+    for(int i = 0; i < STATIC_ARRLEN(factories); i++) {
+        camera.rendertobuffer(fb, [&world, &camera, &args, &i](const RayX<double, 3>& r) {
+            camera.rayfact = factories[i].factory;
+            return camera.raycolor(world, r, Interval<double>::camera(), args.recursion_depth);
+        });
 
-    PNGRenderer<double>(fb, args.output_path).render((args.gamma >= 0), args.gamma);
-    // End loop
+        PNGRenderer<double>(fb, factories[i].filepfx + args.output_path).render((args.gamma >= 0), args.gamma);
+    }
 
     return 0;
 }

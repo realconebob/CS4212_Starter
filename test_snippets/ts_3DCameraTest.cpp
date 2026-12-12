@@ -25,7 +25,6 @@
 #include "handleGraphicsArgs.h"
 
 #include <cstddef>
-#include <memory>
 
 using namespace cwrender;
 
