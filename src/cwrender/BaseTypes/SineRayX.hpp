@@ -24,7 +24,9 @@ class SineRayX: public GenericRayX<T, X> {
 
     public:
     /// TODO: Add properties of sine wave
-    SineRayX(const VecX<T, X>& point, const VecX<T, X>& dir): GenericRayX<T, X>(point, dir) {}
+    SineRayX(const VecX<T, X>& point, const VecX<T, X>& dir): GenericRayX<T, X>(point, dir) {
+        throw NotImplemented("");
+    }
 };
 
 }

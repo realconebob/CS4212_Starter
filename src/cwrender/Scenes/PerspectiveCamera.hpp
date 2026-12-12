@@ -12,6 +12,7 @@
 #ifndef CS4212_GRAPHICS_CAMERA3D__78361307319100__
 #define CS4212_GRAPHICS_CAMERA3D__78361307319100__
 
+#include "cwrender/BaseTypes/RayXFact.hpp"
 #include "cwrender/Scenes/Framebuffer.hpp"
 #include "cwrender/Helpers.hpp"
 #include "cwrender/Hittables/Hittable.hpp"
@@ -39,6 +40,8 @@ class PerspectiveCamera3 {
 
     T aspectratio = 16.0 / 9;
     int iwidth = 500;
+
+    RayXFactory<T, 3> rayfact = RayXFactory<T, 3>{RayXFactory<T, 3>::LINEAR};
     #pragma endregion
 
     private:
@@ -122,8 +125,7 @@ class PerspectiveCamera3 {
         T offx = (a + zorandr<T>(0, 1)) / n - T(0.5);
         T offy = (b + zorandr<T>(0, 1)) / n - T(0.5);
         auto pixc = pix00() + ((i + offx) * delta_u()) + ((j + offy) * delta_v());
-        return RayX<T, 3>{lookfrom, pixc - lookfrom};
-        /// TODO: Replace this with the ray factory when that's done
+        return rayfact.build(lookfrom, pixc - lookfrom);
     }
 
     VecX<T, 3> sample_square() const {

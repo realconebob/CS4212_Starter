@@ -24,7 +24,9 @@ class GenericRayX: public RayX<T, X> {
 
     public:
     /// TODO: Add function pointer / lambda for calculating the line
-    GenericRayX(const VecX<T, X>& point, const VecX<T, X>& dir): RayX<T, X>(point, dir) {}
+    GenericRayX(const VecX<T, X>& point, const VecX<T, X>& dir): RayX<T, X>(point, dir) {
+        throw NotImplemented("");
+    }
 };
 
 }

@@ -24,7 +24,9 @@ class ParabolicRayX: public GenericRayX<T, X> {
 
     public:
     /// TODO: add properties of parabolic line
-    ParabolicRayX(const VecX<T, X>& point, const VecX<T, X>& dir): GenericRayX<T, X>(point, dir) {}
+    ParabolicRayX(const VecX<T, X>& point, const VecX<T, X>& dir): GenericRayX<T, X>(point, dir) {
+        throw NotImplemented("");
+    }
 };
 
 }
