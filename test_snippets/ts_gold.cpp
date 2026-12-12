@@ -1,6 +1,8 @@
 #define _GNU_SOURCE 1
 
 #include "cwrender/CWRender.hpp"
+#include "SceneLoader.hpp"
+#include "SceneParser_JSON.hpp"
 
 #include <cstddef>
 #include <argp.h>
@@ -9,18 +11,18 @@
 
 using namespace cwrender;
 
-#define ERRNEXIT(status, format, ...) \
+#define ERRNEXIT(status, fmt, ...) \
     do { \
-        std::fprintf(stderr, (format)__VA_ARGS__); \
-        exit((status)); \
+        std::fprintf(stderr, fmt __VA_OPT__(,) __VA_ARGS__); \
+        std::exit((status)); \
     } while(0)
 
 #pragma region argp setup
 const char* argp_program_version = "1.0.0";
 const char* argp_program_bug_address = "<walst110@umn.edu>";
 
-struct [[gnu::packed]] passed {
-    double aspect, vfov, focal_depth, sensor_height;
+struct passed {
+    double aspect, vfov, focal_depth, sensor_height, gamma;
     int iwidth, iheight, samplegrid, recursion_depth;
     char* scene_path; char* output_path;
 };
@@ -38,10 +40,9 @@ static error_t parser_fn(int key, char *arg, struct argp_state *state) {
         case 'i': args->scene_path =        arg;                break;
         case 'o': args->output_path =       arg;                break;
         case 'd': args->recursion_depth =   std::stoi(arg); break;
+        case 'g': args->gamma =             std::stod(arg); break;
 
-
-        case ARGP_KEY_ARG: if(state->arg_num) argp_error(state, "non-option arguments are not allowed"); break;
-
+        case ARGP_KEY_ARG: argp_error(state, "non-option arguments are not allowed"); break;
         case ARGP_KEY_END:
         if(state->arg_num) argp_error(state, "non-option arguments are not allowed");
         if(!args->scene_path) argp_error(state, "input scene not specified");
@@ -66,6 +67,7 @@ const struct argp_option options[]{
     {.name = "scene",       .key = 'i', .arg = "input",             .flags = 0, .doc = "Scene to be rendered. Currently must be .json scene file"},
     {.name = "output",      .key = 'o', .arg = "output",            .flags = 0, .doc = "Path to output the image to"},
     {.name = "depth",       .key = 'd', .arg = "recursion_depth",   .flags = 0, .doc = "Number of times a ray should recursively bounce into the scene"},
+    {.name = "gamma",       .key = 'g', .arg = "gamma_correction", .flags = 0, .doc = "Set gamma correction. Set to -1 to turn off, set to a positive number for the amount to correct by"},
     {0}
 };
 
@@ -79,20 +81,38 @@ const static struct argp parser_st {
 #define PARSEARGS(input) \
     do { \
         error_t apres = argp_parse(&parser_st, argc, argv, 0, NULL, (void*)(&(input))); \
-        if(apres) ERRNEXIT(1, "<ts_gold::main> ERROR: Encountered error while parsing inputs\n",); \
+        if(apres) ERRNEXIT(1, "<ts_gold::PARSEARGS> ERROR: Encountered error while parsing inputs\n",); \
     } while(0)
 
 #pragma endregion
 
 int main(int argc, char *argv[]) {
     struct passed args{
-        .aspect = 16.0 / 9.0,
-        .vfov = 20,
         .iwidth = 2500,
         .samplegrid = 8,
         .recursion_depth = 5
     };
     PARSEARGS(args);
+
+    Scene<double, 3> world;
+    auto loader = std::make_shared<SceneLoader>(world);
+    SceneParser_JSON(loader).parseFileData(args.scene_path);
+    loader->finalize();
+
+    auto camera = loader->makeCamera(args.aspect, args.iwidth);   // aspect, image width
+    camera.samplegrid = args.samplegrid;
+
+    auto fb = Framebuffer<double, 3>{(std::size_t)camera.get_iwidth(), (std::size_t)camera.get_iheight()};
+    fb.clear();
+
+    // TODO: Render the image several times using different rays each time
+    // Start loop
+    camera.rendertobuffer(fb, [&world, &camera, &args](const RayX<double, 3>& r) {
+        return camera.raycolor(world, r, Interval<double>::camera(), args.recursion_depth);
+    });
+
+    PNGRenderer<double>(fb, args.output_path).render((args.gamma >= 0), args.gamma);
+    // End loop
 
     return 0;
 }
