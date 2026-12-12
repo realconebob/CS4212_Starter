@@ -16,22 +16,21 @@
 #include "cwrender/BaseTypes/VecX.hpp"
 
 #include <concepts>
-#include <cstring>
+#include <algorithm>
 #include <cstddef>
+#include <vector>
 
 namespace cwrender {
 
 template<Floating T, std::size_t X>
 class Framebuffer {
     private:
-    const std::size_t width_, height_;
-    VecX<T, X>* mem_; // spooky but it should be fine for now. Maybe rework to be a std::vector eventually
+    std::size_t width_, height_;
+    std::vector<VecX<T, X>> mem_; // owns the pixels, so moves are safe (a raw pointer was freed twice after a move)
 
     public:
     #pragma region Construtors
-    Framebuffer(const std::size_t w, const std::size_t h): width_(w), height_(h) {
-        mem_ = new VecX<T, X>[width_ * height_]{};
-    }
+    Framebuffer(const std::size_t w, const std::size_t h): width_(w), height_(h), mem_(w * h) {}
 
     Framebuffer() = delete;
 
@@ -39,14 +38,6 @@ class Framebuffer {
     Framebuffer& operator=(const Framebuffer&) = delete;
     Framebuffer(const Framebuffer&) = delete;
     Framebuffer(Framebuffer&&) = default;
-    #pragma endregion
-
-
-    #pragma region Destructors
-    ~Framebuffer() {
-        delete[] mem_;
-    }
-
     #pragma endregion
 
 
@@ -65,7 +56,7 @@ class Framebuffer {
     #pragma region Misc
     [[nodiscard]] Framebuffer clone() const {
         Framebuffer copy = Framebuffer<T,X>(width_, height_);
-        std::memmove(copy.mem_, mem_, sizeof(VecX<T, X>) * width_ * height_);
+        copy.mem_ = mem_;
         return copy;
     }
 
@@ -106,12 +97,7 @@ class Framebuffer {
     }
 
     void clear() {
-        if constexpr (std::is_trivially_copyable_v<VecX<T, X>>) {std::memset(mem_, 0, width_ * height_ * sizeof(VecX<T, X>));} // If you can just memset the thing, do it
-        else { // If you can't memset, do it the slow and boring way
-            for(std::size_t i = 0; i < width_ * height_; i++) {
-                mem_[i] = VecX<T, X>{};
-            }
-        }
+        std::fill(mem_.begin(), mem_.end(), VecX<T, X>{});
         return;
     }
 

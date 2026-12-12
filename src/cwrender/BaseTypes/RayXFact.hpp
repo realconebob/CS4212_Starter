@@ -74,7 +74,7 @@ class RayXFactory {
             case SINE:          return SineRayX<T, X>{point, dir};
             case GENERIC:       return GenericRayX<T, X>{point, dir};
 
-            default: throw std::invalid_argument("Current type \"" + type_to_str(type_) + "\" (" + std::string((char*)&type_) /* This typecast is pissing me off */ + ") is invalid");
+            default: throw std::invalid_argument("Current type \"" + type_to_str(type_) + "\" (" + std::to_string(static_cast<int>(type_)) + ") is invalid");
         }
     }
 };

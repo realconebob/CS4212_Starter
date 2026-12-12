@@ -34,9 +34,10 @@ struct Renderable: Hittable<T, X>, Material<T, X> {
     std::unique_ptr<Material<T, X>> material_;
 
     public:
-    Renderable& operator=(const Renderable&) = default;
+    // Move-only: the shape and material are owned through unique_ptr, so a copy can't be made
+    Renderable& operator=(const Renderable&) = delete;
     Renderable& operator=(Renderable&&) = default;
-    Renderable(const Renderable&) = default;
+    Renderable(const Renderable&) = delete;
     Renderable(Renderable&&) = default;
     Renderable() = delete;
     ~Renderable() = default;
@@ -46,10 +47,6 @@ struct Renderable: Hittable<T, X>, Material<T, X> {
         collision_  {std::make_unique<H>(std::move(collision))},
         material_   {std::make_unique<M>(std::move(material))}
         {}
-
-    std::unique_ptr<Renderable<T, X>> clone() {return std::make_unique<Renderable<T, X>>(*this);}
-
-
 
     #pragma region Hittable Overrides
     bool intersect(const RayX<T, X>& ray, HitRecord<T, X>& record, const Interval<T>& range) const override {
@@ -77,12 +74,12 @@ struct Renderable: Hittable<T, X>, Material<T, X> {
 
     const VecX<T, X>& reflection() const {
         if(!material_) throw std::logic_error("Material is not initialized");
-        return material_->reflection_;
+        return material_->reflection();
     }
 
     bool override_atten() const {
         if(!material_) throw std::logic_error("Material is not initialized");
-        return material_->override_atten_;
+        return material_->override_atten();
     }
     #pragma endregion
 

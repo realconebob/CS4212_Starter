@@ -23,8 +23,8 @@
 
 #include <cmath>
 #include <cstddef>
+#include <array>
 #include <functional>
-#include <vector>
 
 namespace cwrender {
 
@@ -58,15 +58,14 @@ class PerspectiveCamera3 {
         return (tmp < 1) ? 1 : tmp;
     }
 
-    std::vector<T> viewport_dims() const {
+    std::array<T, 3> viewport_dims() const {
         auto focallen = (lookfrom - lookat).length();
         auto theta = degtorad(vfov_);
         auto h = std::tan(theta/2.0);
         auto viewport_h = 2 * h * focallen;
         auto viewport_w = viewport_h * (double(iwidth) / iheight());
 
-        std::vector<T> res = {focallen, viewport_w, viewport_h};
-        return res;
+        return {T(focallen), T(viewport_w), T(viewport_h)};
     }
     VecX<T, 3> viewport_u() const {
         auto viewport_w = viewport_dims()[1];
@@ -119,12 +118,18 @@ class PerspectiveCamera3 {
     }
 
     RayX<T, 3> getray(int i, int j, int a = 0, int b = 0, int n = 1) const {
+        return getray(pix00(), delta_u(), delta_v(), i, j, a, b, n);
+    }
+
+    /// Same as getray(i, j, ...), but with the pixel grid precomputed. Rebuilding pix00/delta_u/delta_v for every
+    /// sample was costing several heap allocations per ray
+    RayX<T, 3> getray(const VecX<T, 3>& pixtl, const VecX<T, 3>& du, const VecX<T, 3>& dv, int i, int j, int a = 0, int b = 0, int n = 1) const {
         // Construct a camera ray originating from the origin and directed at randomly sampled
         // point around the pixel location i, j.
 
         T offx = (a + zorandr<T>(0, 1)) / n - T(0.5);
         T offy = (b + zorandr<T>(0, 1)) / n - T(0.5);
-        auto pixc = pix00() + ((i + offx) * delta_u()) + ((j + offy) * delta_v());
+        auto pixc = pixtl + ((i + offx) * du) + ((j + offy) * dv);
         return rayfact.build(lookfrom, pixc - lookfrom);
     }
 
@@ -162,14 +167,15 @@ class PerspectiveCamera3 {
             dv = delta_v();
 
         const T pss = T(1.0) / (samplegrid*samplegrid);
+        const int h = iheight();
 
         #pragma omp parallel for schedule(dynamic)
-        for(int j = 0; j < iheight(); j++) {
+        for(int j = 0; j < h; j++) {
             for(int i = 0; i < iwidth; i++) {
                 auto color = VecX<T, 3>::Zeros();
                 for(int a = 0; a < samplegrid; a++) {
                 for(int b = 0; b < samplegrid; b++) {
-                    const auto r = getray(i, j, a, b, samplegrid);
+                    const auto r = getray(pixtl, du, dv, i, j, a, b, samplegrid);
                     color += colorizer(r);
                 }}
                 fb(i, j) = color * pss;

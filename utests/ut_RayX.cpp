@@ -14,7 +14,7 @@ static auto
     zunit = Ray3D{Vec3D{}, Vec3D{0, 0, 1}};
 
 const static double epsilon = 0.01;
-const static auto units = (double[]){0.0, 1.0, -1.0};
+const static double units[] = {0.0, 1.0, -1.0};
 
 TEST_CASE("Generic Ray (Ray3D) At()") {
     auto offset = Ray3D{VecX<double, 3>{1, 2, 3}, VecX<double, 3>{1, 0.5, 0.25}};
@@ -27,7 +27,7 @@ TEST_CASE("Generic Ray (Ray3D) At()") {
     }
 
     #pragma region Offset checking
-    for(int i = 0; i > 3; i++) {REQUIRE(within_diff(offset.at(0)[i], 0, epsilon));}
+    for(int i = 0; i < 3; i++) {REQUIRE(within_diff(offset.at(0)[i], offset.origin()[i], epsilon));}
 
     REQUIRE(within_diff(offset.at(1)[0], 1 + 1, epsilon));
     REQUIRE(within_diff(offset.at(1)[1], 0.5 + 2, epsilon));

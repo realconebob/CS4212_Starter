@@ -13,8 +13,10 @@
 #define CS4212_GRAPHICS_PLANE__21057231487604__
 
 #include "cwrender/Helpers.hpp"
+#include "cwrender/Hittables/BoundingBox.hpp"
 #include "cwrender/Hittables/Hittable.hpp"
 #include "cwrender/Hittables/Triangle.hpp"
+#include <cstddef>
 #include <memory>
 
 namespace cwrender {
@@ -29,9 +31,16 @@ class Plane3: public Hittable<T, 3> {
 
     public:
     Plane3(const VecX<T, 3>& bottomleft, const VecX<T, 3>& topright): tris_{Triangle3<T>{}, Triangle3<T>{}} {
-        VecX<T, 3>
-            topleft{bottomleft[0], topright[1], bottomleft[2]},     /// TODO: CHECK Z AXIS
-            bottomright{topright[0], bottomleft[1], topright[2]};   /// TODO: CHECK Z AXIS
+        // The plane is the rectangle spanned by two opposite corners. Find the axis the two corners share (the
+        // axis the plane is flat along), then build the other two corners by swapping one of the remaining axes.
+        // If no axis is shared, fall back to swapping y, which gives a rectangle tilted along z.
+        std::size_t flat = 3;
+        for(std::size_t i = 0; i < 3; i++) if(bottomleft[i] == topright[i]) {flat = i; break;}
+        const std::size_t swap_axis = (flat == 1) ? 2 : 1; // the second of the two non-flat axes (y, or z when flat along y)
+
+        VecX<T, 3> topleft = bottomleft, bottomright = topright;
+        topleft[swap_axis] = topright[swap_axis];
+        bottomright[swap_axis] = bottomleft[swap_axis];
 
         Triangle3<T>
             t1{bottomleft, topleft, topright},     // TODO: CHECK NORMALS

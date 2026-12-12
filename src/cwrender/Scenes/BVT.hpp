@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <memory>
+#include <vector>
 
 namespace cwrender {
 
@@ -27,17 +28,19 @@ class BoundingVolumeHierarchy: public Hittable<T, X> {
     struct Node {
         BoundingBox<T, X> box;
         std::shared_ptr<Node> left, right;
-        const Renderable<T, X>* shape = nullptr; // only set on leaves
+        // Index into objects_, only valid on leaves. An index (not a pointer) stays valid if objects_ reallocates
+        std::size_t shape = NO_SHAPE;
+        static constexpr std::size_t NO_SHAPE = static_cast<std::size_t>(-1);
 
-        bool hit(const RayX<T, X>& ray, HitRecord<T, X>& record, const Interval<T>& range) const {
+        bool hit(const std::vector<Renderable<T, X>>& objs, const RayX<T, X>& ray, HitRecord<T, X>& record, const Interval<T>& range) const {
             if (!box.intersect(ray, record, range)) return false;
 
-            if (shape) return shape->intersect(ray, record, range);   // leaf
+            if (shape != NO_SHAPE) return objs[shape].intersect(ray, record, range);   // leaf
 
-            bool hit_left  = left && left->hit(ray, record, range);
+            bool hit_left  = left && left->hit(objs, ray, record, range);
             // If left hit, anything on the right only counts if it's closer
             Interval<T> right_range(range.min, hit_left ? record.t() : range.max);
-            bool hit_right = right && right->hit(ray, record, right_range);
+            bool hit_right = right && right->hit(objs, ray, record, right_range);
 
             return hit_left || hit_right;
         }
@@ -55,7 +58,7 @@ class BoundingVolumeHierarchy: public Hittable<T, X> {
         node->box = box;
 
         if (hi - lo == 1) {
-            node->shape = &objs[lo];
+            node->shape = lo;
             return node;
         }
 
@@ -88,6 +91,7 @@ class BoundingVolumeHierarchy: public Hittable<T, X> {
         if (!objects_.empty()) root_ = build(objects_, 0, objects_.size());
     }
 
+    /// Objects added after building aren't hit until build_from_internal_list() is called again
     void add_back(Renderable<T, X> obj) {objects_.push_back(std::move(obj));}
 
     bool build_from_internal_list() {
@@ -97,7 +101,7 @@ class BoundingVolumeHierarchy: public Hittable<T, X> {
     }
 
     bool intersect(const RayX<T, X>& ray, HitRecord<T, X>& record, const Interval<T>& range) const override {
-        return root_ && root_->hit(ray, record, range);
+        return root_ && root_->hit(objects_, ray, record, range);
     }
 
     const BoundingBox<T, X>* bounds() const override {

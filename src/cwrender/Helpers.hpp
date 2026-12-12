@@ -22,6 +22,7 @@
 #include <concepts>
 #include <random>
 #include <cmath>
+#include <stdexcept>
 
 namespace cwrender {
 
@@ -63,9 +64,11 @@ inline double relative_diff(const T1& v1, const T2& v2) {
         dv1 = static_cast<double>(v1),
         dv2 = static_cast<double>(v2);
 
-    return (v1 != 0)
-        ? std::abs((dv2 - dv1 ) / dv1)
-        : 0.0;
+    // Relative difference is undefined when v1 is 0, so fall back to the absolute difference there.
+    // (Returning 0 here made every comparison against a computed 0 pass, no matter the expected value.)
+    return (dv1 != 0)
+        ? std::abs((dv2 - dv1) / dv1)
+        : std::abs(dv2);
 }
 
 /**
@@ -133,7 +136,7 @@ inline std::mt19937_64& getrng() {
 template<Floating T>
 /**
  * @brief Returns a random floating point
- * @warning This is not a thread-safe function! Do not use shaders that call this if you're doing parallel rendering
+ * @note Thread-safe: each thread draws from its own `thread_local` engine (see `getrng()`)
  * @retval (T)[0,1) A floating point of type `T` in the range [0,1)
  */
 T zorand() {
