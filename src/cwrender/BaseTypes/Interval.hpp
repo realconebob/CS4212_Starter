@@ -1,6 +1,6 @@
 /**
  * @file Interval.h
- * @author your name (you@domain.com)
+ * @author Connor Walstrom (walst110@umn.edu)
  * @brief
  * @version 0.1
  * @date 2026-09-28

@@ -123,6 +123,7 @@ class PerspectiveCamera3 {
         T offy = (b + zorandr<T>(0, 1)) / n - T(0.5);
         auto pixc = pix00() + ((i + offx) * delta_u()) + ((j + offy) * delta_v());
         return RayX<T, 3>{lookfrom, pixc - lookfrom};
+        /// TODO: Replace this with the ray factory when that's done
     }
 
     VecX<T, 3> sample_square() const {
