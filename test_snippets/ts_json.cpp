@@ -26,11 +26,11 @@ int main(int argc, char *argv[]) {
 
     Scene3D world;
     auto loader = std::make_shared<SceneLoader>(world);
-    SceneParser_JSON(loader).parseFileData("../../sceneData/scenes_A/spheres_1M.json");
+    SceneParser_JSON(loader).parseFileData("../../sceneData/scenes_A/spheres_1K.json");
     loader->finalize();
 
-    auto camera = loader->makeCamera(1, 10000);   // aspect, image width
-    camera.samplegrid = 8;
+    auto camera = loader->makeCamera(1, 2500);   // aspect, image width
+    camera.samplegrid = 4;
 
     auto fb = FB3D{(std::size_t)camera.get_iwidth(), (std::size_t)camera.get_iheight()};
     fb.clear();

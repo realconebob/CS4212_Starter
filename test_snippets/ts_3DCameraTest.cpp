@@ -46,7 +46,7 @@ int main(int argc, char *argv[]) {
     args.process(argc, argv);
 
     auto camera = PC3D{{-1, 1, -30}, {0, 0, -10}};
-    camera.iwidth = 1000;
+    camera.iwidth = 2500;
     camera.aspectratio = 16.0/9;
     camera.set_fov(20);
     camera.samplegrid = 8;
@@ -68,8 +68,8 @@ int main(int argc, char *argv[]) {
         Renderable3D{Sphere3D(Vec3D(1, 1, -10), 0.3), lambertian},
         Renderable3D{Sphere3D(Vec3D(-1, 1, -10), 0.3), bphong},
         Renderable3D{Plane3D{{-100, -1, -60}, {100, -1, 0}}, whitemat},
-        PointLight<double, 3>{{0, 2, -11}, {100, 0, 100}},
-        PointLight<double, 3>{{0, 0, -11}, {100, 100, 100}},
+        PointLight<double, 3>{{0, 2, -11}, {1, 0, 1}},
+        PointLight<double, 3>{{0, 0, -11}, {1, 1, 1}},
     };
     auto range = Interval<double>::camera();
 

@@ -30,9 +30,9 @@ using Renderable3D = Renderable<double, 3>;
 
 int main(void) {
     auto camera = PC3D{};
-    camera.iwidth = 500;
+    camera.iwidth = 2500;
     camera.aspectratio = 1;
-    camera.samplegrid = 10;
+    camera.samplegrid = 8;
 
     camera.lookfrom = {0, 3, 3};
     camera.lookat = {0, -0.4, -1};
@@ -73,8 +73,8 @@ int main(void) {
             // Behind camera
             /* Orange */    Renderable3D{Sphere3D({0.3, 1, 5}, 1), blinorangle},
             /* Purple */    Renderable3D{Sphere3D({2.4, 0.8, 4.8}, 0.8), lampurple},
-            PointLight3D{{-5, 8, 5}, {7, 6, 45}},
-            PointLight3D{{6, 6, 2}, {35, 45, 7}},
+            PointLight3D{{-5, 8, 5}, {.7, .6, .45}},
+            PointLight3D{{6, 6, 2}, {.35, .45, .7}},
     };
 
 // (const Scene<T, 3>& scene, const RayX<T, 3>& ray, const Interval<T>& range, int depth)
