@@ -16,9 +16,7 @@
 #include "cwrender/BaseTypes/Interval.hpp"
 #include "cwrender/BaseTypes/RayX.hpp"
 #include "cwrender/BaseTypes/VecX.hpp"
-#include "cwrender/BaseTypes/GenericRayX.hpp"
-#include "cwrender/BaseTypes/ParabolicRayX.hpp"
-#include "cwrender/BaseTypes/SineRayX.hpp"
+#include "cwrender/BaseTypes/Bend.hpp"
 // IWYU pragma: end_exports
 
 #endif

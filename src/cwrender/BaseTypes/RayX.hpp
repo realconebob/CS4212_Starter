@@ -14,6 +14,9 @@
 
 #include "cwrender/Helpers.hpp"
 #include "cwrender/BaseTypes/VecX.hpp"
+#include "cwrender/BaseTypes/Bend.hpp"
+
+#include <variant>
 
 namespace cwrender {
 
@@ -24,10 +27,13 @@ class RayX {
         point_{},
         dir_{};
 
+    /// How the ray curves away from the straight line point_ + t * dir_. Straight by default
+    Bend<T, X> bend_{};
+
     public:
     #pragma region Constructor
     RayX(){}
-    RayX(const VecX<T, X>& point, const VecX<T, X>& dir): point_{point}, dir_{dir} {}
+    RayX(const VecX<T, X>& point, const VecX<T, X>& dir, const Bend<T, X>& bend = {}): point_{point}, dir_{dir}, bend_{bend} {}
 
     #pragma endregion
 
@@ -44,6 +50,14 @@ class RayX {
      * @return const VecX<T, X>& A constant reference to the direction fo the ray in Xth dimensional space
      */
     const VecX<T, X>& dir() const {return dir_;}
+    /**
+     * @brief Return how the ray bends
+     */
+    const Bend<T, X>& bend() const {return bend_;}
+    /**
+     * @brief Whether the ray is a plain straight line, so straight-line intersection math applies directly
+     */
+    bool straight() const {return std::holds_alternative<Straight<T, X>>(bend_);}
 
     #pragma endregion
 
@@ -55,7 +69,8 @@ class RayX {
      * @return VecX<T, X> An Xth dimensional point in space
      */
     VecX<T, X> at(T t) const {
-        return origin() + t * dir();
+        if(straight()) return origin() + t * dir();
+        return origin() + t * dir() + std::visit([&](const auto& b) {return b.offset(dir_, t);}, bend_);
     }
 
     #pragma endregion

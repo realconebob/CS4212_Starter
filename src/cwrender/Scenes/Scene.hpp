@@ -30,6 +30,7 @@ class Scene: public Hittable<T, X> {
     private:
     BoundingVolumeHierarchy<T, X> hittables_{};
     std::vector<std::unique_ptr<Light<T, 3>>> lights_{};
+    Bend<T, X> bend_{};
 
     template<Floating t, std::size_t x> friend class Hittable;
 
@@ -49,8 +50,13 @@ class Scene: public Hittable<T, X> {
 
     const std::vector<std::unique_ptr<Light<T, X>>>& getlights() const {return lights_;}
 
+    /// How rays bend in this scene. Materials read this when they spawn bounce rays
+    const Bend<T, X>& bend() const {return bend_;}
+    void set_bend(const Bend<T, X>& bend) {bend_ = bend;}
 
 
+
+    /// TODO: Bent rays are still intersected as if they were straight. This is where the chord marching goes
     bool intersect(const RayX<T, X>& ray, HitRecord<T, 3>& record, const Interval<T>& range) const override {
         return hittables_.intersect(ray, record, range);
     }

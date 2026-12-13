@@ -1,8 +1,7 @@
 #define _GNU_SOURCE 1
 
 #include "cwrender/CWRender.hpp"
-#include "cwrender/BaseTypes/SineRayX.hpp"
-#include "cwrender/BaseTypes/RayXFact.hpp"
+#include "cwrender/BaseTypes/Bend.hpp"
 #include "SceneLoader.hpp"
 #include "SceneParser_JSON.hpp"
 
@@ -13,7 +12,6 @@
 #include <string>
 
 using namespace cwrender;
-using freqtype = SineRayX<double, 3>::freqtype;
 
 #define STATIC_ARRLEN(arr) (sizeof((arr))/sizeof((arr)[0]))
 
@@ -105,8 +103,8 @@ const static struct argp parser_st {
 
 #pragma endregion
 
-struct rfact {
-    std::shared_ptr<RayXFactory<double, 3>> factory;
+struct bendcase {
+    Bend<double, 3> bend;
     std::string filepfx;
 };
 
@@ -139,21 +137,21 @@ int main(int argc, char *argv[]) {
     auto fb = Framebuffer<double, 3>{(std::size_t)camera.get_iwidth(), (std::size_t)camera.get_iheight()};
 
 
-    const struct rfact factories[]{
-        {std::make_shared<RayXFactory<double, 3>>(RayXFactory<double, 3>{}), "linear_"},
-        {std::make_shared<RayXFactory<double, 3>>(RayXFactory<double, 3>{1, 2, 3}), "parabolic_"},
-        {std::make_shared<RayXFactory<double, 3>>(RayXFactory<double, 3>{1, freqtype(1, freqtype::ANGULAR), 0}), "sine_"},
-        {std::make_shared<RayXFactory<double, 3>>(RayXFactory<double, 3>{}), "generic_"},
+    const struct bendcase bends[]{
+        {Straight<double, 3>{}, "linear_"},
+        {Parabolic<double, 3>{.accel = {0.0, -0.05, 0.0}}, "parabolic_"},
+        {Sine<double, 3>{.axis = {0.0, 1.0, 0.0}, .amp = 0.1, .omega = 1.0, .phase = 0.0}, "sine_"},
     };
 
-    for(int i = 0; i < STATIC_ARRLEN(factories); i++) {
+    for(std::size_t i = 0; i < STATIC_ARRLEN(bends); i++) {
         // Set once per image. Assigning it inside the lambda wrote to the shared camera from every OpenMP thread
-        camera.rayfact = factories[i].factory;
+        world.set_bend(bends[i].bend);
+        camera.bend = bends[i].bend;
         camera.rendertobuffer(fb, [&world, &camera, &args](const RayX<double, 3>& r) {
             return camera.raycolor(world, r, Interval<double>::camera(), args.recursion_depth);
         });
 
-        PNGRenderer<double>(fb, factories[i].filepfx + args.output_path).render((args.gamma >= 0), args.gamma);
+        PNGRenderer<double>(fb, bends[i].filepfx + args.output_path).render((args.gamma >= 0), args.gamma);
     }
 
     return 0;

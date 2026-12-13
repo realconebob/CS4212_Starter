@@ -46,8 +46,9 @@ class BlinnPhongShader: public Material<T, X> {
             T ndot = max<T>(0, dot(record.normal(), tolight));
             if (ndot <= 0) continue;
 
+            // Shadow rays stay straight on purpose: a bent ray aimed along tolight would not end at the light
             HitRecord<T, X> newrec{};
-            if(scene.intersect(this->rayfact_->build(record.point() + T(1e-4) * record.normal(), tolight), newrec, Interval<T>{T(1e-4), dist})) continue;
+            if(scene.intersect(RayX<T, X>{record.point() + T(1e-4) * record.normal(), tolight}, newrec, Interval<T>{T(1e-4), dist})) continue;
 
             auto radiance = light.get()->color();
             T spec = std::pow(max<T>(0, dot(record.normal(), unit(tolight + viewing))), shiny_);

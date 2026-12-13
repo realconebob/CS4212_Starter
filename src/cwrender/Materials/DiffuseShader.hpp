@@ -32,7 +32,7 @@ class DiffuseShader: public Material<T, X> {
         auto scatter_direction = record.normal() + randunitv<T, X>();
         if(scatter_direction.near_zero()) scatter_direction = record.normal();
 
-        scattered_out = this->rayfact_->build(record.point(), scatter_direction);
+        scattered_out = RayX<T, X>{record.point(), scatter_direction, scene.bend()};
         atten_out = this->reflection_;
         return true;
     }
