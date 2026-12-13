@@ -12,7 +12,7 @@
 #ifndef CS4212_GRAPHICS_CAMERA3D__78361307319100__
 #define CS4212_GRAPHICS_CAMERA3D__78361307319100__
 
-#include "cwrender/BaseTypes/RayXFact.hpp"
+#include "cwrender/BaseTypes/Bend.hpp"
 #include "cwrender/Scenes/Framebuffer.hpp"
 #include "cwrender/Helpers.hpp"
 #include "cwrender/Hittables/Hittable.hpp"
@@ -25,7 +25,6 @@
 #include <cstddef>
 #include <array>
 #include <functional>
-#include <memory>
 
 namespace cwrender {
 
@@ -42,7 +41,7 @@ class PerspectiveCamera3 {
     T aspectratio = 16.0 / 9;
     int iwidth = 500;
 
-    std::shared_ptr<const RayXFactory<T, 3>> rayfact = RayXFactory<T, 3>::get_default();
+    Bend<T, 3> bend{}; // How camera rays bend. Set it to the same value as the scene's bend
     #pragma endregion
 
     private:
@@ -131,7 +130,7 @@ class PerspectiveCamera3 {
         T offx = (a + zorandr<T>(0, 1)) / n - T(0.5);
         T offy = (b + zorandr<T>(0, 1)) / n - T(0.5);
         auto pixc = pixtl + ((i + offx) * du) + ((j + offy) * dv);
-        return rayfact->build(lookfrom, pixc - lookfrom);
+        return RayX<T, 3>{lookfrom, pixc - lookfrom, bend};
     }
 
     VecX<T, 3> sample_square() const {

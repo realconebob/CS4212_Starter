@@ -12,7 +12,6 @@
 #ifndef CS4212_GRAPHICS_MATERIAL__3962847032450__
 #define CS4212_GRAPHICS_MATERIAL__3962847032450__
 
-#include "cwrender/BaseTypes/RayXFact.hpp"
 #include "cwrender/Helpers.hpp"
 #include "cwrender/Hittables/Hittable.hpp"
 #include "cwrender/BaseTypes/VecX.hpp"
@@ -48,8 +47,6 @@ class Material {
      *
      */
     bool override_atten_{false};
-
-    std::shared_ptr<const RayXFactory<T, X>> rayfact_{RayXFactory<T, X>::get_default()};
 
     public:
     virtual ~Material() = default;

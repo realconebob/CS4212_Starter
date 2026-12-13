@@ -35,7 +35,7 @@ class MetalShader: public Material<T, X> {
         VecX<T, X> reflected = reflect(rayin.dir(), record.normal());
         reflected = unit(reflected) + (fuzz_ * randunitv<T, X>());
 
-        scattered_out = this->rayfact_->build(record.point(), reflected);
+        scattered_out = RayX<T, X>{record.point(), reflected, scene.bend()};
         atten_out = this->reflection_;
         return (dot(scattered_out.dir(), record.normal()) > 0);
     }
