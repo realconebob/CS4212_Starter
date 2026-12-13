@@ -14,6 +14,7 @@
 
 #include "cwrender/Scenes/Light.hpp"
 #include "cwrender/Scenes/PointLight.hpp"
+
 #include <cstddef>
 #include <stdexcept>
 #include <unordered_map>
@@ -38,7 +39,7 @@ class LightFactory {
                 // Populate from map
                 VecX<T, X> pos{}, color{};
 
-                return PointLight<T, X>{pos, color}.any();
+                return PointLight<T, X>{pos, color};
             }();
         }
 

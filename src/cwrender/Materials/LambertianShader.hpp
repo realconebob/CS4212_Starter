@@ -43,7 +43,7 @@ class LambertianShader: public Material<T, X> {
             if(brightness <= 0) continue;
 
             HitRecord<T, X> newrec{};
-            if(scene.intersect({record.point() + T(1e-4) * record.normal(), tolight}, newrec, Interval<T>{T(1e-4), dist})) continue;
+            if(scene.intersect(this->rayfact_->build(record.point() + T(1e-4) * record.normal(), tolight), newrec, Interval<T>{T(1e-4), dist})) continue;
 
             color += this->reflection_ * light->color() * brightness;
         }

@@ -28,6 +28,8 @@ class Light {
     Light(const Light&) = default;
     Light(Light&&) = default;
 
+    Light(VecX<T, X> pos, VecX<T, X> color): pos_(pos), color_(color) {}
+
     public:
     virtual ~Light() = default;
     VecX<T, X> pos() const {return pos_;}

@@ -12,12 +12,14 @@
 #ifndef CS4212_GRAPHICS_MATERIAL__3962847032450__
 #define CS4212_GRAPHICS_MATERIAL__3962847032450__
 
+#include "cwrender/BaseTypes/RayXFact.hpp"
 #include "cwrender/Helpers.hpp"
 #include "cwrender/Hittables/Hittable.hpp"
 #include "cwrender/BaseTypes/VecX.hpp"
 #include "cwrender/Scenes/Scene.hpp"
 
 #include <cstddef>
+#include <memory>
 
 namespace cwrender {
 
@@ -46,6 +48,8 @@ class Material {
      *
      */
     bool override_atten_{false};
+
+    std::shared_ptr<RayXFactory<T, X>> rayfact_{RayXFactory<T, X>::get_default_linear()};
 
     public:
     virtual ~Material() = default;

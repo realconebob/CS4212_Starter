@@ -19,6 +19,7 @@
 #include "cwrender/Helpers.hpp"
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <stdexcept>
 #include <string>
 
@@ -60,6 +61,11 @@ class RayXFactory {
     public:
     /// TODO: Add setters for each of the ray type variables
     RayXFactory(TYPE type): type_(type) {}
+
+    static std::shared_ptr<RayXFactory<T, X>> get_default_linear() {
+        static std::shared_ptr<RayXFactory<T, X>> ptr = std::make_shared<RayXFactory<T, X>>(std::move(RayXFactory<T, X>{LINEAR}));
+        return ptr;
+    }
 
     TYPE get_type() const {return type_;}
     void set_type(TYPE type) {

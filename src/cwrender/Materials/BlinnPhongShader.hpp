@@ -47,7 +47,7 @@ class BlinnPhongShader: public Material<T, X> {
             if (ndot <= 0) continue;
 
             HitRecord<T, X> newrec{};
-            if(scene.intersect({record.point() + T(1e-4) * record.normal(), tolight}, newrec, Interval<T>{T(1e-4), dist})) continue;
+            if(scene.intersect(this->rayfact_->build(record.point() + T(1e-4) * record.normal(), tolight), newrec, Interval<T>{T(1e-4), dist})) continue;
 
             auto radiance = light.get()->color();
             T spec = std::pow(max<T>(0, dot(record.normal(), unit(tolight + viewing))), shiny_);
