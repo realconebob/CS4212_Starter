@@ -49,7 +49,7 @@ class Material {
      */
     bool override_atten_{false};
 
-    std::shared_ptr<RayXFactory<T, X>> rayfact_{RayXFactory<T, X>::get_default_linear()};
+    std::shared_ptr<const RayXFactory<T, X>> rayfact_{RayXFactory<T, X>::get_default()};
 
     public:
     virtual ~Material() = default;

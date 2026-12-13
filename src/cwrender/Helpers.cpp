@@ -10,9 +10,6 @@
  */
 
 #include "cwrender/Helpers.hpp"
-#include <cstdlib>
-#include <ctime>
-#include <iostream>
 #include <numbers>
 
 namespace cwrender {
@@ -25,6 +22,13 @@ double degtorad(double deg) {
 double radtodeg(double rad) {
     // 2rad = 360 = 1 rev, x deg * (2rad / 360deg) = x rad
     return rad * (180.0) / std::numbers::pi;
+}
+
+double angfreq_from_ordinary(double freq) {
+    return (2.0 * std::numbers::pi) * freq;
+}
+double ordfreq_from_angular(double freq) {
+    return freq / (2.0 * std::numbers::pi);
 }
 
 }

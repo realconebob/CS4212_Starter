@@ -157,5 +157,8 @@ T zorandr(T min, T max) {
     return dist(getrng());
 }
 
+double angfreq_from_ordinary(double freq);
+double ordfreq_from_angular(double freq);
+
 }
 #endif

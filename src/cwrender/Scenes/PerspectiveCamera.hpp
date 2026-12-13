@@ -25,6 +25,7 @@
 #include <cstddef>
 #include <array>
 #include <functional>
+#include <memory>
 
 namespace cwrender {
 
@@ -41,7 +42,7 @@ class PerspectiveCamera3 {
     T aspectratio = 16.0 / 9;
     int iwidth = 500;
 
-    RayXFactory<T, 3> rayfact = RayXFactory<T, 3>{RayXFactory<T, 3>::LINEAR};
+    std::shared_ptr<const RayXFactory<T, 3>> rayfact = RayXFactory<T, 3>::get_default();
     #pragma endregion
 
     private:
@@ -130,7 +131,7 @@ class PerspectiveCamera3 {
         T offx = (a + zorandr<T>(0, 1)) / n - T(0.5);
         T offy = (b + zorandr<T>(0, 1)) / n - T(0.5);
         auto pixc = pixtl + ((i + offx) * du) + ((j + offy) * dv);
-        return rayfact.build(lookfrom, pixc - lookfrom);
+        return rayfact->build(lookfrom, pixc - lookfrom);
     }
 
     VecX<T, 3> sample_square() const {

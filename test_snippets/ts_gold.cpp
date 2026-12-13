@@ -1,16 +1,19 @@
-#define _GNU_SOURCE 1 // must come before any include to have an effect
-#include "cwrender/BaseTypes/RayXFact.hpp"
+#define _GNU_SOURCE 1
 
 #include "cwrender/CWRender.hpp"
+#include "cwrender/BaseTypes/SineRayX.hpp"
+#include "cwrender/BaseTypes/RayXFact.hpp"
 #include "SceneLoader.hpp"
 #include "SceneParser_JSON.hpp"
 
+#include <memory>
 #include <cstddef>
 #include <argp.h>
 #include <cstdio>
 #include <string>
 
 using namespace cwrender;
+using freqtype = SineRayX<double, 3>::freqtype;
 
 #define STATIC_ARRLEN(arr) (sizeof((arr))/sizeof((arr)[0]))
 
@@ -103,15 +106,8 @@ const static struct argp parser_st {
 #pragma endregion
 
 struct rfact {
-    RayXFactory<double, 3> factory;
+    std::shared_ptr<RayXFactory<double, 3>> factory;
     std::string filepfx;
-};
-
-static const struct rfact factories[]{
-    {RayXFactory<double, 3>{RayXFactory<double, 3>::LINEAR}, "linear_"},
-    {RayXFactory<double, 3>{RayXFactory<double, 3>::PARABOLIC}, "parabolic_"},
-    {RayXFactory<double, 3>{RayXFactory<double, 3>::SINE}, "sine_"},
-    {RayXFactory<double, 3>{RayXFactory<double, 3>::GENERIC}, "generic_"},
 };
 
 int main(int argc, char *argv[]) {
@@ -141,6 +137,14 @@ int main(int argc, char *argv[]) {
     camera.samplegrid = args.samplegrid;
 
     auto fb = Framebuffer<double, 3>{(std::size_t)camera.get_iwidth(), (std::size_t)camera.get_iheight()};
+
+
+    const struct rfact factories[]{
+        {std::make_shared<RayXFactory<double, 3>>(RayXFactory<double, 3>{}), "linear_"},
+        {std::make_shared<RayXFactory<double, 3>>(RayXFactory<double, 3>{1, 2, 3}), "parabolic_"},
+        {std::make_shared<RayXFactory<double, 3>>(RayXFactory<double, 3>{1, freqtype(1, freqtype::ANGULAR), 0}), "sine_"},
+        {std::make_shared<RayXFactory<double, 3>>(RayXFactory<double, 3>{}), "generic_"},
+    };
 
     for(int i = 0; i < STATIC_ARRLEN(factories); i++) {
         // Set once per image. Assigning it inside the lambda wrote to the shared camera from every OpenMP thread

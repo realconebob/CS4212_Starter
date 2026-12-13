@@ -18,13 +18,18 @@
 
 namespace cwrender {
 
+/**
+ * @brief A ray which follows the form {y,x,a,b,c in Real | y = ax^2 + bx + c}
+ */
 template<Floating T, std::size_t X>
 class ParabolicRayX: public GenericRayX<T, X> {
     protected:
 
     public:
-    /// TODO: add properties of parabolic line
-    ParabolicRayX(const VecX<T, X>& point, const VecX<T, X>& dir): GenericRayX<T, X>(point, dir) {
+    double a_, b_, c_;
+
+    ParabolicRayX(const VecX<T, X>& point, const VecX<T, X>& dir, double a, double b, double c):
+        GenericRayX<T, X>(point, dir), a_(a), b_(b), c_(c) {
         throw NotImplemented("");
     }
 };
