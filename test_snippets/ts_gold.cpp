@@ -140,8 +140,8 @@ int main(int argc, char *argv[]) {
 
     const struct bendcase bends[]{
         {Straight<double, 3>{}, "linear_"},
-        {Parabolic<double, 3>{.accel = {0.0, -0.05, 0.0}}, "parabolic_"},
-        {Sine<double, 3>{.axis = {0.0, 1.0, 0.0}, .amp = 0.1, .omega = 1.0, .phase = 0.0}, "sine_"},
+        {Parabolic<double, 3>{.accel = {0.0, -60, 60.0}}, "parabolic_"},
+        {Sine<double, 3>{.axis = {1.0, 1.0, 0.0}, .amp = 200, .omega = 30, .phase = 0.0}, "sine_"},
     };
 
     for(std::size_t i = 0; i < STATIC_ARRLEN(bends); i++) {

@@ -55,6 +55,7 @@ class HitRecord {
     bool front_face() const {return front_face_;}
 
     // fuck it encapsulation is for chumps
+    void update(const T t) {t_ = t;}
     void update(const VecX<T, X>& point, T t, const RayX<T, X>& ray, const VecX<T, X>& out_normal);
     void set_mat(const Material<T, X> * const material);
 };
