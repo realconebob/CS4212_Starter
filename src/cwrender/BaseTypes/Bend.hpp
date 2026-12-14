@@ -64,9 +64,15 @@ struct Sine {
     }
 };
 
+
 /// @brief Every kind of bend a ray can have. Small, trivially copyable, and never heap allocated
 template<Floating T, std::size_t X>
 using Bend = std::variant<Straight<T, X>, Parabolic<T, X>, Sine<T, X>>;
+
+namespace bEND /* annoying */ {
+    template<Floating T, std::size_t X>
+    bool straight(Bend<T, X> bend) {return std::holds_alternative<Straight<T, X>>(bend);}
+}
 
 }
 

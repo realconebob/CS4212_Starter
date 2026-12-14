@@ -18,6 +18,8 @@
 #include "cwrender/Scenes/Light.hpp"
 #include "cwrender/Scenes/BVT.hpp"
 #include "cwrender/Renderable.hpp"
+#include "cwrender/BaseTypes/Bend.hpp"
+#include "cwrender/BaseTypes/VecX.hpp"
 
 #include <cstddef>
 #include <memory>
@@ -58,7 +60,23 @@ class Scene: public Hittable<T, X> {
 
     /// TODO: Bent rays are still intersected as if they were straight. This is where the chord marching goes
     bool intersect(const RayX<T, X>& ray, HitRecord<T, 3>& record, const Interval<T>& range) const override {
-        return hittables_.intersect(ray, record, range);
+        if(bEND::straight(bend_)) return hittables_.intersect(ray, record, range);
+
+        // Walk along line in set amounts until either hitting something or leaving the scene range
+        VecX<T, 3> scrd, ecrd;
+        T dt = 3;
+        for(T iter = 0;; iter += 1) {
+            // Get two points along the line over some distance dt
+            scrd = ray.at(iter);
+            ecrd = ray.at(iter * dt);
+
+            // Construct ray starting at src, pointing towards end, where dir's length is the distance between the two
+            auto approx = RayX<T, X>::FromPoints(scrd, ecrd);
+            if(hittables_.intersect(approx, record, range)) return true;
+
+            // If the starting point of the approximation ray is outside the bouding box, say it didn't intersect
+            if(!hittables_.is_inside(approx.origin())) return false;
+        }
     }
 
     const BoundingBox<T, X>* bounds() const override {

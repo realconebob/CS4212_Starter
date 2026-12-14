@@ -1,3 +1,4 @@
+#include <iostream>
 #define _GNU_SOURCE 1
 
 #include "cwrender/CWRender.hpp"
@@ -147,11 +148,15 @@ int main(int argc, char *argv[]) {
         // Set once per image. Assigning it inside the lambda wrote to the shared camera from every OpenMP thread
         world.set_bend(bends[i].bend);
         camera.bend = bends[i].bend;
+        std::string filename(bends[i].filepfx + args.output_path);
+
+        std::cout << "Start rendering \"" << filename << "\"\n";
         camera.rendertobuffer(fb, [&world, &camera, &args](const RayX<double, 3>& r) {
             return camera.raycolor(world, r, Interval<double>::camera(), args.recursion_depth);
         });
 
-        PNGRenderer<double>(fb, bends[i].filepfx + args.output_path).render((args.gamma >= 0), args.gamma);
+        PNGRenderer<double>(fb, filename).render((args.gamma >= 0), args.gamma);
+        std::cout << "Finished rendering \"" << filename << "\"\n";
     }
 
     return 0;

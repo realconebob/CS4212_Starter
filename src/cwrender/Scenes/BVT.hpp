@@ -11,6 +11,7 @@
 #ifndef CS4212_GRAPHICS_BVT__11765199838936__
 #define CS4212_GRAPHICS_BVT__11765199838936__
 
+#include "cwrender/BaseTypes/VecX.hpp"
 #include "cwrender/Helpers.hpp"
 #include "cwrender/Hittables/Hittable.hpp"
 #include "cwrender/Renderable.hpp"
@@ -106,6 +107,16 @@ class BoundingVolumeHierarchy: public Hittable<T, X> {
 
     const BoundingBox<T, X>* bounds() const override {
         return (root_) ? &root_->box : empty_.get();
+    }
+
+    bool is_inside(VecX<T, X> point) const {
+        const BoundingBox<T, X>* b = bounds();
+        VecX<T, X> minp = b->min(), maxp = b->max();
+
+        for(std::size_t i = 0; i < X; i++) {
+            if(!(point[i] >= minp[i] && point[i] <= maxp[i])) return false;
+        }
+        return true;
     }
 };
 

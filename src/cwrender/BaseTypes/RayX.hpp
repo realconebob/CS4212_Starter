@@ -16,8 +16,6 @@
 #include "cwrender/BaseTypes/VecX.hpp"
 #include "cwrender/BaseTypes/Bend.hpp"
 
-#include <variant>
-
 namespace cwrender {
 
 template<Floating T, std::size_t X>
@@ -34,6 +32,7 @@ class RayX {
     #pragma region Constructor
     RayX(){}
     RayX(const VecX<T, X>& point, const VecX<T, X>& dir, const Bend<T, X>& bend = {}): point_{point}, dir_{dir}, bend_{bend} {}
+    static RayX<T, X> FromPoints(const VecX<T, X>& point1, const VecX<T, X>& point2) {return RayX<T, X>{point1, point2 - point1};}
 
     #pragma endregion
 
@@ -57,7 +56,7 @@ class RayX {
     /**
      * @brief Whether the ray is a plain straight line, so straight-line intersection math applies directly
      */
-    bool straight() const {return std::holds_alternative<Straight<T, X>>(bend_);}
+    bool straight() const {return bEND::straight(bend_);}
 
     #pragma endregion
 
