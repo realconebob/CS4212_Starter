@@ -1,5 +1,7 @@
 #!/usr/bin/env -S bash
 
+set -euo pipefail
+
 SOMEWHAT_REALDIR="$(realpath "$0")"
 FILENAME="${SOMEWHAT_REALDIR##*/}"
 PATHTO="${SOMEWHAT_REALDIR/$FILENAME/}"

@@ -92,8 +92,8 @@ const struct argp_option options[]{
 const static struct argp parser_st {
     .options = options,
     .parser = parser_fn,
-    .args_doc = "SAMPLE TEXT .args_doc",
-    .doc = "SAMPLE TEXT .doc"
+    .args_doc = "-i <PATH/TO/INPUT> -o <PATH/TO/OUTPUT> <-a {aspect ratio} | -h {image height} | -H {sensor height / image-plane width} -f {focal length}>",
+    .doc = "Generate a scene using 3 different ray types (linear, parabolic, sine)"
 };
 
 #define PARSEARGS(input) \

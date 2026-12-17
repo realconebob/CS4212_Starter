@@ -17,9 +17,9 @@ make {ft,fast-test} # builds with optimizations and runs tests
 
 ## Running Tests
 
-To run a test, the executable for each must first exist. Follow the build instructions above and they will be outputted to `<path/to/this source>/build{VCPkg,-O2,-O3}/utests/`
+To run a test, the executable for each must first exist. Follow the build instructions above and they will be outputted to `<path/to/this source>/build{VCPkg,O3}/utests/`
 
-Then, simply run the test: `./<path/to/this source>/build{VCPkg,-O2,-O3}/utests/utest_<DESIRED_TEST>`
+Then, simply run the test: `./<path/to/this source>/build{VCPkg,O3}/utests/utest_<DESIRED_TEST>`
 
 For example, to run the `VecX` tests, run:
 
@@ -33,7 +33,7 @@ cd buildVCPkg
 
 ## Running Test Snippets
 
-Test snippets are essentially small example programs. They'll end up in `./<path/to/this source>/build{VCPkg,-O2,-O3}/test_snippets`. These generally should output some file as a result
+Test snippets are essentially small example programs. They'll end up in `./<path/to/this source>/build{VCPkg,O3}/test_snippets`. These generally should output some file as a result
 
 ```bash
 make o3
@@ -81,4 +81,67 @@ Or, just use the included script
 
 ```bash
 ./runopengl.bash
+```
+
+## Running ts_gold
+
+`ts_gold` is the gold-skill level executable, and requires a .json scene defined at runtime to function. Furthermore, it also needs a defined method to determine the image height. These options can be discovered in detail by running `ts_gold --help`:
+
+```bash
+make o3
+cd buildO3/test_snippets/
+./ts_gold --help
+```
+
+Output:
+
+```text
+Usage: ts_gold [OPTION...]
+            -i <PATH/TO/INPUT> -o <PATH/TO/OUTPUT> <-a {aspect ratio} | -h
+            {image height} | -H {sensor height / image-plane width} -f {focal
+            length}>
+Generate a scene using 3 different ray types (linear, parabolic, sine)
+
+  -a, --aspect=aspect_ratio  Aspect ratio, w:h. Overwrites height if set,
+                             calculated if unset
+  -d, --depth=recursion_depth   Number of times a ray should recursively bounce
+                             into the scene
+  -f, --focal=focal_len      Focal length. Must also set sensor height.
+                             Overwrites fov if set
+  -g, --gamma=gamma_correction   Set gamma correction. Set to -1 to turn off,
+                             set to a positive number for the amount to correct
+                             by
+  -h, --iheight=image_height Image height. Overridden if aspect is set
+  -H, --sensor=sensor_height Sensor height. Must also set focal length.
+                             Overwrites fov if set
+  -i, --scene=input          Scene to be rendered. Currently must be .json
+                             scene file
+  -o, --output=output        Path to output the image to
+  -s, --sgperpixel=samples   Square root number of samples to take per pixel
+                             (actual rpp is this ^2)
+  -v, --vfov=vertical_fov    Vertical fov. Overwrites focal length and sensor
+                             height if set, calculated if unset
+  -w, --iwidth=image_width   Image width
+  -?, --help                 Give this help list
+      --usage                Give a short usage message
+  -V, --version              Print program version
+
+Mandatory or optional arguments to long options are also mandatory or optional
+for any corresponding short options.
+
+Report bugs to <walst110@umn.edu>.
+```
+
+To build the final/gold scene render, run these commands:
+
+```bash
+make o3
+cd ./buildO3/test_snippets/
+./ts_gold -i ../../gold-scene.json -o gold_out.png -w 2500 -a 1 -v 20 -d 25 -s 6
+```
+
+Or just execute the render script
+
+```bash
+./gold-render.bash
 ```
