@@ -52,16 +52,31 @@ public:
         if (c.type != "perspective")
             unsupported("camera type '" + c.type + "' ('" + c.name + "')");
 
-        // The file gives a focal length and an image-plane *width*; cwrender wants a vertical FOV in degrees.
-        // tan(vfov/2) = (width / (2 * focal)) / aspect
-        const double pi = std::acos(-1.0);
-        double vfovDeg = 2.0 * std::atan(c.imagePlaneWidth / (2.0 * c.focalLength * aspect)) * 180.0 / pi;
+        double vfovDeg = verticalFovDeg(aspect, index);
 
         PerspectiveCamera3<double> cam{
             c.position, c.position + c.viewDir, Vec3(0.0, 1.0, 0.0), aspect, vfovDeg, imageWidth};
         cam.set_fov(vfovDeg); // same setter your main() uses, in case the ctor stores the raw value
         return cam;
     }
+
+    // The file gives a focal length and an image-plane *width*; cwrender wants a vertical FOV in degrees.
+    // tan(vfov/2) = (width / (2 * focal)) / aspect
+    // Shared by makeCamera and the OpenGL side so both renderers use exactly the same projection.
+    double verticalFovDeg(double aspect, size_t index = 0) const {
+        if (index >= m_cameras.size())
+            throw std::runtime_error("Scene file has no camera #" + std::to_string(index));
+        const CameraDesc &c = m_cameras[index];
+        const double pi = std::acos(-1.0);
+        return 2.0 * std::atan(c.imagePlaneWidth / (2.0 * c.focalLength * aspect)) * 180.0 / pi;
+    }
+
+    // Raw parsed scene data. Filled by the parser callbacks, so these are usable without calling finalize()
+    // (the OpenGL renderer reads them directly and never builds the ray-tracer scene).
+    struct PointLightRec { Vec3 pos, color; };
+    const std::vector<PointLightRec> &pointLights() const { return m_pointLights; }
+    const std::unordered_map<std::string, ShaderDesc> &shaders() const { return m_shaders; }
+    const std::vector<ShapeDesc> &shapes() const { return m_shapes; }
 
     Vec3 backgroundColor() const { return toVec(m_params.bgColor); }
     const std::string &envMapFile() const { return m_params.envMapFile; }
@@ -127,7 +142,6 @@ public:
 }
 
 private:
-    struct PointLightRec { Vec3 pos, color; };
     struct TextureRec { std::string type, file; };
 
     Scene3D &m_scene;
