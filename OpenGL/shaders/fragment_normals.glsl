@@ -10,6 +10,7 @@ uniform vec3 specularColor;
 uniform float shininess;
 uniform vec3 ambient;
 uniform int shadingMode;
+uniform float gamma; // <= 0 turns gamma correction off
 
 out vec4 FragColor;
 
@@ -19,7 +20,9 @@ void main() {
 
     // mode 3: visualize normals
     if (shadingMode == 3) {
-        FragColor = vec4(N * 0.5 + 0.5, 1.0);
+        vec3 n = N * 0.5 + 0.5;
+        if (gamma > 0.0) n = pow(n, vec3(1.0 / gamma));
+        FragColor = vec4(n, 1.0);
         return;
     }
 
@@ -34,5 +37,8 @@ void main() {
         color += specularColor * lightColor * pow(max(dot(N, H), 0.0), shininess);
     }
 
+    // Same as the ray tracer's PNGRenderer: clamp to [0,1], then raise to 1/gamma
+    color = clamp(color, 0.0, 1.0);
+    if (gamma > 0.0) color = pow(color, vec3(1.0 / gamma));
     FragColor = vec4(color, 1.0);
 }

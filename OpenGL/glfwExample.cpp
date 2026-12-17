@@ -13,6 +13,7 @@
 
 #include "GLSL.h"
 #include "GLScene.hpp"
+#include "png++/png.hpp"
 #include "SceneParser_JSON.hpp"
 
 #include <filesystem>
@@ -29,9 +30,31 @@ int CheckGLErrors(const char *s)
     return errCount;
 }
 
+/// Write what's currently in the back buffer to a PNG. Call after drawing and before glfwSwapBuffers
+void saveScreenshot(GLFWwindow *window, const std::string &path) {
+    int w = 0, h = 0;
+    glfwGetFramebufferSize(window, &w, &h);
+    std::vector<unsigned char> pixels(std::size_t(w) * h * 3);
+    glPixelStorei(GL_PACK_ALIGNMENT, 1);
+    glReadBuffer(GL_BACK);
+    glReadPixels(0, 0, w, h, GL_RGB, GL_UNSIGNED_BYTE, pixels.data());
+
+    // OpenGL's rows start at the bottom, PNG's at the top
+    png::image<png::rgb_pixel> img(w, h);
+    for (int y = 0; y < h; y++) {
+        const unsigned char *row = &pixels[std::size_t(h - 1 - y) * w * 3];
+        for (int x = 0; x < w; x++) img[y][x] = png::rgb_pixel(row[x * 3], row[x * 3 + 1], row[x * 3 + 2]);
+    }
+    img.write(path);
+    std::cout << "Saved " << path << std::endl;
+}
+
 int main(int argc, char *argv[]) {
-    // Usage: glfwExample [scene.json] (run from the project root so the shaders are found)
+    // Usage: glfwExample [scene.json] [output.png]   (run from the project root so the shaders are found)
+    // With output.png given, renders one frame from the scene's camera, saves it, and exits
     const std::string scenePath = (argc > 1) ? argv[1] : "sceneData/scenes_A/spheresAndTriangles.json";
+    const std::string oneShotPath = (argc > 2) ? argv[2] : "";
+    const float gamma = 2.2f; // Same default as ts_gold; set <= 0 to see the linear output
 
     // Parse the scene with the same loader the ray tracer uses. finalize() is never called: it builds the
     // ray-tracer scene (and throws on boxes/meshes), while we only want the parsed descriptions
@@ -64,7 +87,7 @@ int main(int argc, char *argv[]) {
     std::cout << "Loaded " << scenePath << ": " << sceneData.triangleCount() << " triangles in "
               << sceneData.items.size() << " draw calls" << std::endl;
     auto sceneGPU = std::make_unique<GLSceneGPU>(sceneData); // Freed before glfwTerminate(), while the context still exists
-    renderer.setClearColor({sceneData.bgColor.x, sceneData.bgColor.y, sceneData.bgColor.z, 1.0f});
+    // No clear colour from the scene: like the ray tracer, the background is the sky gradient (sky shaders below)
 
     /** Make a shader */
     // Create a shader using my GLSLObject class
@@ -73,6 +96,17 @@ int main(int argc, char *argv[]) {
     shader.addShader( "./OpenGL/shaders/fragment_normals.glsl", sivelab::GLSLObject::FRAGMENT_SHADER );
     // Run the example program from the project source or it won't find these shaders
     shader.createProgram();
+
+    // Background: a full-screen triangle that draws the ray tracer's sky gradient
+    sivelab::GLSLObject skyShader;
+    skyShader.addShader( "./OpenGL/shaders/sky_vertex.glsl", sivelab::GLSLObject::VERTEX_SHADER );
+    skyShader.addShader( "./OpenGL/shaders/sky_fragment.glsl", sivelab::GLSLObject::FRAGMENT_SHADER );
+    skyShader.createProgram();
+    GLuint skyInvViewProjID = skyShader.createUniform("invViewProj");
+    GLuint skyViewPosID     = skyShader.createUniform("viewPos");
+    GLuint skyGammaID       = skyShader.createUniform("gamma");
+    GLuint skyVAO;
+    glGenVertexArrays(1, &skyVAO); // Core profile needs a VAO bound to draw, even with no vertex data
 
     //// Make the uniform matrix work
     GLuint projMatrixID, viewMatrixID, modelMatrixID;
@@ -112,9 +146,12 @@ int main(int argc, char *argv[]) {
     GLuint shininessID    = shader.createUniform("shininess");
     GLuint ambientID      = shader.createUniform("ambient");
     GLuint modeID         = shader.createUniform("shadingMode");
+    GLuint gammaID        = shader.createUniform("gamma");
 
     int shadingOverride = 0; // 0 = each material's own model, 1 = Lambertian, 2 = Blinn-Phong, 3 = normals
-    bool pressed = false;
+    bool pressed = false, screenshotPressed = false, screenshotRequested = false;
+    int screenshotCount = 0;
+    const std::string sceneName = std::filesystem::path(scenePath).stem().string();
 
     /* Loop until the user closes the window */
     double timeDiff = 0.0, startFrameTime = 0.0, endFrameTime = 0.0;
@@ -130,6 +167,19 @@ int main(int argc, char *argv[]) {
 
         glm::mat4 M_view = glm::lookAt( m_pos, m_pos - m_W, m_V );
 
+        // Sky first, without depth testing, so everything else draws over it
+        glDisable(GL_DEPTH_TEST);
+        skyShader.activate();
+        glm::mat4 M_invViewProj = glm::inverse(M_proj * M_view);
+        glUniformMatrix4fv(skyInvViewProjID, 1, GL_FALSE, glm::value_ptr(M_invViewProj));
+        glUniform3fv(skyViewPosID, 1, glm::value_ptr(m_pos));
+        glUniform1f(skyGammaID, gamma);
+        glBindVertexArray(skyVAO);
+        glDrawArrays(GL_TRIANGLES, 0, 3);
+        glBindVertexArray(0);
+        skyShader.deactivate();
+        glEnable(GL_DEPTH_TEST);
+
         /* Render your objects here */
         shader.activate();
 
@@ -140,6 +190,7 @@ int main(int argc, char *argv[]) {
         glUniform3fv(lightColorID, 1, glm::value_ptr(light.color));
         glUniform3fv(viewPosID, 1, glm::value_ptr(m_pos));   // updates as WASD moves the camera
         glUniform3f(ambientID, 0.0f, 0.0f, 0.0f); // The ray tracer has no ambient term
+        glUniform1f(gammaID, gamma);
 
         // Per-object uniforms: Model matrix, its normal matrix, and the material
         for (const GLDrawItem &item : sceneData.items) {
@@ -156,6 +207,15 @@ int main(int argc, char *argv[]) {
             sceneGPU->draw(item.geometry);
         }
         shader.deactivate();
+
+        if (!oneShotPath.empty()) {
+            saveScreenshot(camera.get_window(), oneShotPath);
+            break;
+        }
+        if (screenshotRequested) {
+            saveScreenshot(camera.get_window(), "opengl_" + sceneName + "_" + std::to_string(screenshotCount++) + ".png");
+            screenshotRequested = false;
+        }
 
         // Swap the front and back buffers
         glfwSwapBuffers(camera.get_window());
@@ -179,6 +239,11 @@ int main(int argc, char *argv[]) {
         }
         if(!(glfwGetKey(camera.get_window(), GLFW_KEY_F) == GLFW_PRESS)) {pressed = false;}
 
+        // P: save a screenshot of the next frame to opengl_<scene>_<n>.png in the current folder
+        bool pDown = glfwGetKey(camera.get_window(), GLFW_KEY_P) == GLFW_PRESS;
+        if (pDown && !screenshotPressed) screenshotRequested = true;
+        screenshotPressed = pDown;
+
         if (glfwGetKey(camera.get_window(), GLFW_KEY_T) == GLFW_PRESS) {
         std::cout << "fps: " << 1.0 / timeDiff << std::endl;
         }
@@ -188,6 +253,7 @@ int main(int argc, char *argv[]) {
         }
     }
 
+    glDeleteVertexArrays(1, &skyVAO);
     sceneGPU.reset();
     glfwTerminate();
     return 0;
