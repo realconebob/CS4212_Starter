@@ -3,6 +3,7 @@ include_directories(${CMAKE_SOURCE_DIR}/src)
 add_executable (glfwExample
   glfwExample.cpp
   GLSL.cpp GLSL.h
+  GLScene.cpp GLScene.hpp
   Camera.hpp
 )
 
@@ -28,4 +29,5 @@ target_link_libraries (glfwExample
     PNG::PNG
     ZLIB::ZLIB
     cwrender
+    cs4212-util
 )

@@ -12,6 +12,12 @@
 #include "glm/gtc/type_ptr.hpp"
 
 #include "GLSL.h"
+#include "GLScene.hpp"
+#include "SceneParser_JSON.hpp"
+
+#include <filesystem>
+#include <memory>
+#include <string>
 
 // INCLUDE ORDER MATTERS! INCLUDE THESE AS FAR DOWN AS POSSIBLE!!!
 #include "Renderer.hpp"
@@ -23,7 +29,16 @@ int CheckGLErrors(const char *s)
     return errCount;
 }
 
-int main(void) {
+int main(int argc, char *argv[]) {
+    // Usage: glfwExample [scene.json] (run from the project root so the shaders are found)
+    const std::string scenePath = (argc > 1) ? argv[1] : "sceneData/scenes_A/spheresAndTriangles.json";
+
+    // Parse the scene with the same loader the ray tracer uses. finalize() is never called: it builds the
+    // ray-tracer scene (and throws on boxes/meshes), while we only want the parsed descriptions
+    cwrender::Scene3D unusedRayTracerScene;
+    auto loader = std::make_shared<cwrender::SceneLoader>(unusedRayTracerScene, false);
+    SceneParser_JSON(loader).parseFileData(scenePath);
+
     OGLRenderer renderer = OGLRenderer();
     renderer.init_opengl();
 
@@ -43,55 +58,13 @@ int main(void) {
 
     camera.init_glViewport();
 
-    /** Create the storage necessary for the first triangle */
-    // create a Vertex Array Buffer to hold our triangle data
-    GLuint m_triangleVBO[2]{};
-    glGenBuffers(1, m_triangleVBO);
-    glBindBuffer(GL_ARRAY_BUFFER, m_triangleVBO[0]);
-
-    // this is the actual triangle data that will be copied to
-    // the GPU memory
-    std::vector<float> host_VertexBuffer{
-        // pos               // normal
-        -3.0f, -3.0f, 0.0f,  0.0f, 0.0f, 1.0f,
-        3.0f, -3.0f, 0.0f,   0.0f, 0.0f, 1.0f,
-        1.5f, 3.0f, 0.0f,    0.0f, 0.0f, 1.0f,
-
-        -1.0f, 1.0f, 0.0f,  0.0f, 0.0f, 1.0f,
-        1.0f, -1.0f, 0.0f,   0.0f, 0.0f, 1.0f,
-        0.0f, 1.0f, 0.0f,    0.0f, 0.0f, 1.0f
-    };
-
-    int numBytes = host_VertexBuffer.size() * sizeof(float);
-
-    // copy the numBytes from host_VertexBuffer t the GPU and store in
-    // the currently bound VBO
-    glBufferData(GL_ARRAY_BUFFER, numBytes, host_VertexBuffer.data(), GL_STATIC_DRAW);
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
-
-    // once copied, we no longer need the data on the host
-    host_VertexBuffer.clear();
-
-    /** Create Vertex Array Objects */
-    // create a vertex array object that will map the attributes in
-    // our vertex buffer to different location attributes for our
-    // shaders
-    GLuint m_VAO;
-    glGenVertexArrays(1, &m_VAO);
-    glBindVertexArray(m_VAO);
-
-    glBindBuffer(GL_ARRAY_BUFFER, m_triangleVBO[0]);
-
-    // VAO details here - we only have 1 attribute or location
-    // (Position of the vertex)
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)0);
-
-    glEnableVertexAttribArray(1);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(GLfloat), (void*)(3*sizeof(GLfloat)));
-
-    glBindVertexArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    /** Build the scene's triangles and copy them to the GPU */
+    const float aspect = float(camera.windowWidth()) / float(camera.windowHeight());
+    const GLSceneData sceneData = GLSceneData::build(*loader, aspect, std::filesystem::path(scenePath).parent_path().string());
+    std::cout << "Loaded " << scenePath << ": " << sceneData.triangleCount() << " triangles in "
+              << sceneData.items.size() << " draw calls" << std::endl;
+    auto sceneGPU = std::make_unique<GLSceneGPU>(sceneData); // Freed before glfwTerminate(), while the context still exists
+    renderer.setClearColor({sceneData.bgColor.x, sceneData.bgColor.y, sceneData.bgColor.z, 1.0f});
 
     /** Make a shader */
     // Create a shader using my GLSLObject class
@@ -107,10 +80,26 @@ int main(void) {
     viewMatrixID = shader.createUniform( "viewMatrix" );
     modelMatrixID = shader.createUniform("modelMatrix");
 
-    glm::vec3 m_pos = camera.pos(), m_viewDir = camera.viewdir();
-    glm::vec3 m_U = camera.U(), m_V = camera.V(), m_W = camera.W();
+    // Camera basis from the scene file. W points backwards (away from the view direction), like the ray tracer
+    glm::vec3 m_pos = sceneData.camPos;
+    glm::vec3 m_W = -sceneData.camDir;
+    // Scene files have no up vector. Use +y, unless the camera looks straight up/down (e.g. StanfordBunny.json),
+    // where cross(up, W) would be zero and the whole basis NaN
+    const glm::vec3 up = (std::abs(m_W.y) > 0.999f) ? glm::vec3(0, 0, -1) : glm::vec3(0, 1, 0);
+    glm::vec3 m_U = glm::normalize(glm::cross(up, m_W));
+    glm::vec3 m_V = glm::cross(m_W, m_U);
 
-    glm::vec3 lightPos(4.0f, 4.0f, 5.0f);
+    // Near/far from the scene's size, so both tiny and huge scenes keep usable depth precision
+    const glm::vec3 sceneCenter = 0.5f * (sceneData.boundsMin + sceneData.boundsMax);
+    const float sceneRadius = 0.5f * glm::length(sceneData.boundsMax - sceneData.boundsMin);
+    const float farPlane = glm::length(m_pos - sceneCenter) + sceneRadius * 2.0f + 1.0f;
+    const float nearPlane = farPlane * 1e-4f;
+    const glm::mat4 M_proj = glm::perspective(glm::radians(sceneData.vfovDeg), aspect, nearPlane, farPlane);
+
+    // The shaders handle one point light. Fall back to a white light at the camera if the scene has none
+    GLLight light = sceneData.lights.empty() ? GLLight{m_pos, glm::vec3(1.0f)} : sceneData.lights.front();
+    if (sceneData.lights.size() > 1)
+        std::cerr << "Scene has " << sceneData.lights.size() << " lights, only the first is used" << std::endl;
 
 
     /// Setting up uniforms
@@ -124,7 +113,7 @@ int main(void) {
     GLuint ambientID      = shader.createUniform("ambient");
     GLuint modeID         = shader.createUniform("shadingMode");
 
-    int shadingMode = 1; // 1 = Lambertian, 2 = Blinn-Phong
+    int shadingOverride = 0; // 0 = each material's own model, 1 = Lambertian, 2 = Blinn-Phong, 3 = normals
     bool pressed = false;
 
     /* Loop until the user closes the window */
@@ -140,33 +129,32 @@ int main(void) {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         glm::mat4 M_view = glm::lookAt( m_pos, m_pos - m_W, m_V );
-        glm::mat4 M_model = glm::rotate(glm::mat4(1.0f),(float)glfwGetTime(),glm::vec3(0, 1, 0));
 
         /* Render your objects here */
         shader.activate();
 
-        // copy from the host to the device the view matrix and the projection matrix
-        glUniformMatrix4fv(projMatrixID, 1, GL_FALSE, glm::value_ptr( *camera.get_persp()));
+        // Per-frame uniforms
+        glUniformMatrix4fv(projMatrixID, 1, GL_FALSE, glm::value_ptr(M_proj));
         glUniformMatrix4fv(viewMatrixID, 1, GL_FALSE, glm::value_ptr( M_view ));
-        glUniformMatrix4fv(modelMatrixID, 1, GL_FALSE, glm::value_ptr(M_model));
-
-
-        /// Shader transforms
-        glm::mat3 M_normal = glm::transpose(glm::inverse(glm::mat3(M_model)));
-        glUniformMatrix3fv(normalMatrixID, 1, GL_FALSE, glm::value_ptr(M_normal));
-
-        glUniform3fv(lightPosID, 1, glm::value_ptr(lightPos));
-        glUniform3f(lightColorID, 1.0f, 1.0f, 1.0f);
+        glUniform3fv(lightPosID, 1, glm::value_ptr(light.pos));
+        glUniform3fv(lightColorID, 1, glm::value_ptr(light.color));
         glUniform3fv(viewPosID, 1, glm::value_ptr(m_pos));   // updates as WASD moves the camera
-        glUniform3f(diffuseID, 0.8f, 0.3f, 0.3f);
-        glUniform3f(specularID, 1.0f, 1.0f, 1.0f);
-        glUniform1f(shininessID, 32.0f);
-        glUniform3f(ambientID, 0.05f, 0.05f, 0.05f);
-        glUniform1i(modeID, shadingMode);
+        glUniform3f(ambientID, 0.0f, 0.0f, 0.0f); // The ray tracer has no ambient term
 
-        glBindVertexArray(m_VAO);
-        glDrawArrays(GL_TRIANGLES, 0, 3);
-        glBindVertexArray(0);
+        // Per-object uniforms: Model matrix, its normal matrix, and the material
+        for (const GLDrawItem &item : sceneData.items) {
+            const GLMaterial &mat = sceneData.materials.at(item.material);
+            glm::mat3 M_normal = glm::transpose(glm::inverse(glm::mat3(item.model)));
+
+            glUniformMatrix4fv(modelMatrixID, 1, GL_FALSE, glm::value_ptr(item.model));
+            glUniformMatrix3fv(normalMatrixID, 1, GL_FALSE, glm::value_ptr(M_normal));
+            glUniform3fv(diffuseID, 1, glm::value_ptr(mat.diffuse));
+            glUniform3fv(specularID, 1, glm::value_ptr(mat.specular));
+            glUniform1f(shininessID, mat.shininess);
+            glUniform1i(modeID, shadingOverride ? shadingOverride : mat.mode);
+
+            sceneGPU->draw(item.geometry);
+        }
         shader.deactivate();
 
         // Swap the front and back buffers
@@ -186,7 +174,7 @@ int main(void) {
         if (glfwGetKey(camera.get_window(), GLFW_KEY_E) == GLFW_PRESS) {m_pos = m_pos + m_W * deltaMovePerFrame;}
 
         if(glfwGetKey(camera.get_window(), GLFW_KEY_F) == GLFW_PRESS && !pressed) {
-            shadingMode = (shadingMode % 3) + 1;
+            shadingOverride = (shadingOverride + 1) % 4;
             pressed = true;
         }
         if(!(glfwGetKey(camera.get_window(), GLFW_KEY_F) == GLFW_PRESS)) {pressed = false;}
@@ -200,6 +188,7 @@ int main(void) {
         }
     }
 
+    sceneGPU.reset();
     glfwTerminate();
     return 0;
 }
