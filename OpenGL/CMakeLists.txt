@@ -4,7 +4,7 @@ add_executable (glfwExample
   glfwExample.cpp
   GLSL.cpp GLSL.h
   GLScene.cpp GLScene.hpp
-  Camera.hpp
+  Camera.hpp FlyCamera.hpp
 )
 
 target_link_libraries (glfwExample

@@ -65,23 +65,82 @@ Test project /path/to/source/dir/buildO3
 
 From here, you can inspect the outputs of the test snippets by going to `{buildVCPkg,buildO3}/test_snippets/`
 
-## Running the OpenGL example
+## Running the OpenGL rasterizer (Silver level)
 
-The OpenGL example is written such that your CWD is used to find the shaders. Your CWD must be the project source for it to work
+`glfwExample` loads the same JSON scenes as the ray tracer and draws them in real time with OpenGL. Shading (Lambertian and Blinn-Phong) is done on the GPU in `OpenGL/shaders/vertex_normals.glsl` and `fragment_normals.glsl`.
 
-```bash
-# Build the project
-make all
-
-# Run the example
-./build{VCPkg,O3}/OpenGL/glfwExample
-```
-
-Or, just use the included script
+The shaders are found relative to your CWD, so **run it from the project root**. The default scene lives in the `sceneData` submodule, so fetch that once first.
 
 ```bash
-./runopengl.bash
+git submodule update --init   # once, for sceneData/
+make o3
+
+# Fly around a scene (defaults to sceneData/scenes_A/spheresAndTriangles.json)
+./buildO3/OpenGL/glfwExample sceneData/scenes_A/PhongExp.json
+
+# Render one frame from the scene's camera to a PNG and exit
+./buildO3/OpenGL/glfwExample sceneData/scenes_A/PhongExp.json opengl_PhongExp.png
 ```
+
+`./runopengl.bash` builds and runs the default scene.
+
+Supported shapes: `triangle`, `sphere`, `box`, `plane` and `mesh` (OBJ files, loaded with `ModelOBJ`). Spheres are tessellated into a unit UV sphere that each sphere places with its Model matrix. Big scenes are fine: `sceneData/scenes_A/lotsOTriangles.json` (69,666 triangles) and `sceneData/scenes_B/StanfordBunny.json` both run in real time.
+
+### Controls
+
+The camera starts exactly where the scene file puts it. Movement speed scales with the size of the scene.
+
+| Input | Action |
+|---|---|
+| Left mouse drag | Look around (yaw / pitch) |
+| Arrow keys | Look around |
+| W / S | Fly forward / back |
+| A / D | Strafe left / right |
+| E / Q | Move up / down |
+| Shift (held) | Move 4x faster |
+| R | Reset to the scene's camera |
+| L | Start/stop the light circling the scene |
+| F | Cycle shading: each material's own model, then Lambertian, Blinn-Phong and normals for everything |
+| P | Save a screenshot to `opengl_<scene>_<n>.png` in the current folder |
+| T (held) | Print FPS |
+| Esc | Quit |
+
+### Side-by-side: ray tracer vs. rasterizer
+
+`sceneData/scenes_A/PhongExp.json` (nine Blinn-Phong spheres, one point light):
+
+| Ray tracer (`ts_gold`, linear rays) | OpenGL rasterizer (`glfwExample`) |
+|---|---|
+| ![Ray tracer](docs/silver/PhongExp_raytracer.png) | ![OpenGL](docs/silver/PhongExp_opengl.png) |
+
+```bash
+# Ray tracer (writes linear_PhongExp_rt.png, plus the parabolic_ and sine_ versions)
+cd sceneData/scenes_A && ../../buildO3/test_snippets/ts_gold -i PhongExp.json -o PhongExp_rt.png -w 500 -a 1 -s 2 -d 5
+# Rasterizer, from the project root
+./buildO3/OpenGL/glfwExample sceneData/scenes_A/PhongExp.json PhongExp_gl.png
+```
+
+Both renderers read the camera, light and materials from the same file through `SceneLoader`, use the same vertical FOV (`SceneLoader::verticalFovDeg`), the same Lambertian and Blinn-Phong formulas (no ambient term, no light falloff), the same sky gradient background and the same gamma (2.2). That's why the two images line up almost exactly. The differences that remain:
+
+- **No shadows in the rasterizer.** The ray tracer fires a shadow ray to the light for every hit. The rasterizer only looks at the surface normal, so surfaces facing the light are lit even if something is in the way. Shading on the dark side of each sphere matches because that comes from the normal, not from shadow rays.
+- **No reflections.** `Metal`/`Mirror` materials bounce rays in the ray tracer. The rasterizer draws them as Lambertian using their diffuse colour.
+- **Spheres are polygons.** Each sphere is 32 x 64 quads. Normals are interpolated across each triangle, so shading is smooth, but the silhouette is very slightly faceted when you fly close.
+- **Highlights are evaluated per pixel in both**, so Blinn-Phong highlights match in size and position. On very low-poly meshes they would drift a little, because interpolated normals are not exactly the true surface normal.
+- **Anti-aliasing differs.** The ray tracer jitters `s x s` rays per pixel. The rasterizer uses 4x MSAA, which only smooths geometry edges.
+- **One light.** The shaders handle a single point light (the first in the file). Scenes with more lights look darker than in the ray tracer.
+- **Shapes the ray tracer can't load.** `box` and `mesh` shapes throw in the ray tracer's `SceneLoader::finalize()`, but the rasterizer draws them.
+
+### Creative scene: the dragon's hoard
+
+`scenes/dragonHoard.json`: the Stanford dragon (100k triangles) curled up on a pile of 140 gold coins and gems (Blinn-Phong spheres), in a stone room built from boxes. About 656k triangles in total. Press **L** and the light circles the room like a torch being carried around, so the highlights sweep across the gold and the dragon goes from fully lit to silhouetted against the back wall. Fly around with the usual controls.
+
+```bash
+./buildO3/OpenGL/glfwExample scenes/dragonHoard.json
+```
+
+| Scene camera | Light behind the dragon (L) |
+|---|---|
+| ![Dragon's hoard](docs/silver/dragonHoard.png) | ![Backlit](docs/silver/dragonHoard_backlit.png) |
 
 ## Running ts_gold
 
