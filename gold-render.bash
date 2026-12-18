@@ -18,7 +18,7 @@ function runInLocal() {
 function buildAndRun() {
     make o3
     cd ./buildO3/test_snippets/
-    ./ts_gold -i ../../gold-scene.json -o gold_out.png -w 2500 -a 1 -v 20 -d 25 -s 6
+    ./ts_gold -i ../../scenes/gold-scene.json -o gold_out.png -w 2500 -a 1 -v 20 -d 25 -s 6
 
     return $?
 }
