@@ -1,0 +1,1438 @@
+{
+ "scene": {
+  "camera": [
+   {
+    "_name": "main",
+    "_type": "perspective",
+    "position": "0 5.5 15",
+    "lookatPoint": "0 1.8 -1",
+    "focalLength": 0.55,
+    "imagePlaneWidth": 0.5
+   }
+  ],
+  "light": [
+   {
+    "_type": "point",
+    "position": "7 7 6",
+    "intensity": "1 0.85 0.6"
+   }
+  ],
+  "shader": [
+   {
+    "_name": "stoneFloor",
+    "_type": "Lambertian",
+    "diffuse": "0.35 0.3 0.27"
+   },
+   {
+    "_name": "stoneWall",
+    "_type": "Lambertian",
+    "diffuse": "0.28 0.26 0.25"
+   },
+   {
+    "_name": "dragonScale",
+    "_type": "BlinnPhong",
+    "diffuse": "0.12 0.38 0.16",
+    "specular": "0.35 0.55 0.35",
+    "phongExp": 48
+   },
+   {
+    "_name": "gold",
+    "_type": "BlinnPhong",
+    "diffuse": "0.75 0.52 0.1",
+    "specular": "1 0.85 0.45",
+    "phongExp": 96
+   },
+   {
+    "_name": "paleGold",
+    "_type": "BlinnPhong",
+    "diffuse": "0.85 0.7 0.3",
+    "specular": "1 0.95 0.7",
+    "phongExp": 64
+   },
+   {
+    "_name": "ruby",
+    "_type": "BlinnPhong",
+    "diffuse": "0.6 0.03 0.06",
+    "specular": "1 1 1",
+    "phongExp": 200
+   },
+   {
+    "_name": "emerald",
+    "_type": "BlinnPhong",
+    "diffuse": "0.03 0.5 0.2",
+    "specular": "1 1 1",
+    "phongExp": 200
+   },
+   {
+    "_name": "sapphire",
+    "_type": "BlinnPhong",
+    "diffuse": "0.05 0.12 0.6",
+    "specular": "1 1 1",
+    "phongExp": 200
+   }
+  ],
+  "shape": [
+   {
+    "_name": "floor",
+    "_type": "box",
+    "shader": {
+     "_ref": "stoneFloor"
+    },
+    "minPt": "-14 -0.5 -14",
+    "maxPt": "14 0 14"
+   },
+   {
+    "_name": "backWall",
+    "_type": "box",
+    "shader": {
+     "_ref": "stoneWall"
+    },
+    "minPt": "-14 0 -14.5",
+    "maxPt": "14 9 -14"
+   },
+   {
+    "_name": "leftWall",
+    "_type": "box",
+    "shader": {
+     "_ref": "stoneWall"
+    },
+    "minPt": "-14.5 0 -14",
+    "maxPt": "-14 9 14"
+   },
+   {
+    "_name": "rightWall",
+    "_type": "box",
+    "shader": {
+     "_ref": "stoneWall"
+    },
+    "minPt": "14 0 -14",
+    "maxPt": "14.5 9 14"
+   },
+   {
+    "_name": "pillar0",
+    "_type": "box",
+    "shader": {
+     "_ref": "stoneWall"
+    },
+    "minPt": "-9.8 0 -9.8",
+    "maxPt": "-8.2 9 -8.2"
+   },
+   {
+    "_name": "pillar1",
+    "_type": "box",
+    "shader": {
+     "_ref": "stoneWall"
+    },
+    "minPt": "8.2 0 -9.8",
+    "maxPt": "9.8 9 -8.2"
+   },
+   {
+    "_name": "pillar2",
+    "_type": "box",
+    "shader": {
+     "_ref": "stoneWall"
+    },
+    "minPt": "-9.8 0 3.2",
+    "maxPt": "-8.2 9 4.8"
+   },
+   {
+    "_name": "pillar3",
+    "_type": "box",
+    "shader": {
+     "_ref": "stoneWall"
+    },
+    "minPt": "8.2 0 3.2",
+    "maxPt": "9.8 9 4.8"
+   },
+   {
+    "_name": "dragon",
+    "_type": "mesh",
+    "file": "../sceneData/scenes_B/objFiles/dragon.obj",
+    "shader": {
+     "_ref": "dragonScale"
+    },
+    "xform": [
+     {
+      "type": "translate",
+      "amount": "0 2.82 -1"
+     },
+     {
+      "type": "scale",
+      "amount": "4 4 4"
+     },
+     {
+      "type": "rotation",
+      "axis": "Y",
+      "amount": -20
+     },
+     {
+      "type": "rotation",
+      "axis": "X",
+      "amount": -90
+     }
+    ]
+   },
+   {
+    "_name": "treasure0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "5.916 0.2683 -1.034",
+    "radius": 0.2683
+   },
+   {
+    "_name": "treasure1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-2.516 0.3193 -4.746",
+    "radius": 0.3193
+   },
+   {
+    "_name": "treasure2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-1.922 0.2045 -6.08",
+    "radius": 0.2045
+   },
+   {
+    "_name": "treasure3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-5.839 0.3685 0.08852",
+    "radius": 0.3685
+   },
+   {
+    "_name": "treasure4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "3.288 0.2541 0.5369",
+    "radius": 0.2541
+   },
+   {
+    "_name": "treasure5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "-3.77 0.2874 0.5741",
+    "radius": 0.2874
+   },
+   {
+    "_name": "treasure6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-3.807 0.3 1.525",
+    "radius": 0.3
+   },
+   {
+    "_name": "treasure7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-5.887 0.8206 0.3422",
+    "radius": 0.1521
+   },
+   {
+    "_name": "treasure8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "5.193 0.3414 -0.1555",
+    "radius": 0.3414
+   },
+   {
+    "_name": "treasure9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "6.926 0.2031 -2.255",
+    "radius": 0.2031
+   },
+   {
+    "_name": "treasure10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "4.588 0.1486 -3.052",
+    "radius": 0.1486
+   },
+   {
+    "_name": "treasure11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-4.06 0.8048 1.957",
+    "radius": 0.4102
+   },
+   {
+    "_name": "treasure12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "5.431 0.2016 -2.635",
+    "radius": 0.2016
+   },
+   {
+    "_name": "treasure13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ruby"
+    },
+    "center": "-4.7 0.1819 1.091",
+    "radius": 0.1819
+   },
+   {
+    "_name": "treasure14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-1.255 0.2894 3.683",
+    "radius": 0.2894
+   },
+   {
+    "_name": "treasure15",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "0.09815 0.1638 -6.513",
+    "radius": 0.1638
+   },
+   {
+    "_name": "treasure16",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-1.461 0.4704 -3.737",
+    "radius": 0.4704
+   },
+   {
+    "_name": "treasure17",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-4.375 0.2224 -4.388",
+    "radius": 0.2224
+   },
+   {
+    "_name": "treasure18",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "1.995 0.448 1.556",
+    "radius": 0.448
+   },
+   {
+    "_name": "treasure19",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "6.305 0.2157 1.677",
+    "radius": 0.2157
+   },
+   {
+    "_name": "treasure20",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "3.642 0.2424 -6.155",
+    "radius": 0.2424
+   },
+   {
+    "_name": "treasure21",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "3.789 0.2813 2.799",
+    "radius": 0.2813
+   },
+   {
+    "_name": "treasure22",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-5.733 0.1434 0.9904",
+    "radius": 0.1434
+   },
+   {
+    "_name": "treasure23",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "6.035 0.2027 0.2301",
+    "radius": 0.2027
+   },
+   {
+    "_name": "treasure24",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "0.3627 0.4077 -5.428",
+    "radius": 0.4077
+   },
+   {
+    "_name": "treasure25",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "-5.717 0.1252 2.532",
+    "radius": 0.1252
+   },
+   {
+    "_name": "treasure26",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.379 0.9459 1.24",
+    "radius": 0.2561
+   },
+   {
+    "_name": "treasure27",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "0.3003 0.7467 -6.016",
+    "radius": 0.2741
+   },
+   {
+    "_name": "treasure28",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "3.085 0.3715 1.851",
+    "radius": 0.3715
+   },
+   {
+    "_name": "treasure29",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "1.95 1.344 1.858",
+    "radius": 0.4985
+   },
+   {
+    "_name": "treasure30",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-3.08 0.2158 -4.12",
+    "radius": 0.2158
+   },
+   {
+    "_name": "treasure31",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "2.599 0.3345 4.027",
+    "radius": 0.3345
+   },
+   {
+    "_name": "treasure32",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "4.727 0.3009 -1.535",
+    "radius": 0.3009
+   },
+   {
+    "_name": "treasure33",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "3.155 0.1793 -4.826",
+    "radius": 0.1793
+   },
+   {
+    "_name": "treasure34",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "6.2 0.3101 -3.729",
+    "radius": 0.3101
+   },
+   {
+    "_name": "treasure35",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "3.883 0.3614 -5.139",
+    "radius": 0.3614
+   },
+   {
+    "_name": "treasure36",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-3.647 0.1656 -3.51",
+    "radius": 0.1656
+   },
+   {
+    "_name": "treasure37",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-0.09098 0.4609 2.643",
+    "radius": 0.4609
+   },
+   {
+    "_name": "treasure38",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ruby"
+    },
+    "center": "4.365 0.2653 2.069",
+    "radius": 0.2653
+   },
+   {
+    "_name": "treasure39",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "0.6937 0.247 2.686",
+    "radius": 0.247
+   },
+   {
+    "_name": "treasure40",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "3.554 0.4315 -0.2197",
+    "radius": 0.4315
+   },
+   {
+    "_name": "treasure41",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-4 0.8389 0.1323",
+    "radius": 0.4557
+   },
+   {
+    "_name": "treasure42",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "3.36 0.8208 2.254",
+    "radius": 0.292
+   },
+   {
+    "_name": "treasure43",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-4.054 0.3141 -1.608",
+    "radius": 0.3141
+   },
+   {
+    "_name": "treasure44",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-0.1963 0.672 -5.484",
+    "radius": 0.2132
+   },
+   {
+    "_name": "treasure45",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-1.25 0.2861 2.676",
+    "radius": 0.2861
+   },
+   {
+    "_name": "treasure46",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-5.983 0.1586 -1.104",
+    "radius": 0.1586
+   },
+   {
+    "_name": "treasure47",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "sapphire"
+    },
+    "center": "-6.51 0.2178 -1.501",
+    "radius": 0.2178
+   },
+   {
+    "_name": "treasure48",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "2.763 0.2132 -5.873",
+    "radius": 0.2132
+   },
+   {
+    "_name": "treasure49",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-5.064 0.13 -2.812",
+    "radius": 0.13
+   },
+   {
+    "_name": "treasure50",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "3.021 0.2349 -3.086",
+    "radius": 0.2349
+   },
+   {
+    "_name": "treasure51",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "2.203 0.1646 -6.461",
+    "radius": 0.1646
+   },
+   {
+    "_name": "treasure52",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ruby"
+    },
+    "center": "0.08557 0.3013 -4.004",
+    "radius": 0.3013
+   },
+   {
+    "_name": "treasure53",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-1.162 0.6619 -4.489",
+    "radius": 0.3612
+   },
+   {
+    "_name": "treasure54",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-4.949 0.2839 2.379",
+    "radius": 0.2839
+   },
+   {
+    "_name": "treasure55",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-3.758 1.243 1.596",
+    "radius": 0.2327
+   },
+   {
+    "_name": "treasure56",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "0.3261 0.1961 -6.721",
+    "radius": 0.1461
+   },
+   {
+    "_name": "treasure57",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "3.681 0.2568 -3.102",
+    "radius": 0.2568
+   },
+   {
+    "_name": "treasure58",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ruby"
+    },
+    "center": "3.647 0.7264 -3.296",
+    "radius": 0.2524
+   },
+   {
+    "_name": "treasure59",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-5.265 0.2478 3.191",
+    "radius": 0.2478
+   },
+   {
+    "_name": "treasure60",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "3.625 0.4927 -1.43",
+    "radius": 0.4927
+   },
+   {
+    "_name": "treasure61",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "0.8416 0.2965 4.157",
+    "radius": 0.2965
+   },
+   {
+    "_name": "treasure62",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "-0.804 0.2068 3.364",
+    "radius": 0.2068
+   },
+   {
+    "_name": "treasure63",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-5.884 0.26 -1.758",
+    "radius": 0.26
+   },
+   {
+    "_name": "treasure64",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-0.9475 0.3372 -5.344",
+    "radius": 0.3372
+   },
+   {
+    "_name": "treasure65",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-3.996 1.301 -0.2624",
+    "radius": 0.1522
+   },
+   {
+    "_name": "treasure66",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-7.284 0.1962 -2.313",
+    "radius": 0.1962
+   },
+   {
+    "_name": "treasure67",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "4.822 0.3562 -4.302",
+    "radius": 0.3562
+   },
+   {
+    "_name": "treasure68",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-0.3912 0.2006 2.035",
+    "radius": 0.2006
+   },
+   {
+    "_name": "treasure69",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-2.794 0.475 1.104",
+    "radius": 0.475
+   },
+   {
+    "_name": "treasure70",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "2.842 1.587 1.652",
+    "radius": 0.4486
+   },
+   {
+    "_name": "treasure71",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "2.217 1.475 1.275",
+    "radius": 0.1562
+   },
+   {
+    "_name": "treasure72",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-1.592 0.4983 2.951",
+    "radius": 0.2015
+   },
+   {
+    "_name": "treasure73",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "3.774 0.3485 -2.292",
+    "radius": 0.3485
+   },
+   {
+    "_name": "treasure74",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "2.765 0.6291 -5.763",
+    "radius": 0.2172
+   },
+   {
+    "_name": "treasure75",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "sapphire"
+    },
+    "center": "0.08487 0.9865 2.389",
+    "radius": 0.149
+   },
+   {
+    "_name": "treasure76",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-3.545 0.3133 -5.113",
+    "radius": 0.3133
+   },
+   {
+    "_name": "treasure77",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "sapphire"
+    },
+    "center": "-5.632 0.1231 -2.948",
+    "radius": 0.1231
+   },
+   {
+    "_name": "treasure78",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "sapphire"
+    },
+    "center": "5.116 0.6858 -1.689",
+    "radius": 0.2677
+   },
+   {
+    "_name": "treasure79",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "0.2465 0.278 4.093",
+    "radius": 0.278
+   },
+   {
+    "_name": "treasure80",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "3.876 0.3401 1.609",
+    "radius": 0.3401
+   },
+   {
+    "_name": "treasure81",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.917 0.237 -4.297",
+    "radius": 0.237
+   },
+   {
+    "_name": "treasure82",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "2.001 0.1541 2.906",
+    "radius": 0.1541
+   },
+   {
+    "_name": "treasure83",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "4.031 0.3894 -4.02",
+    "radius": 0.3894
+   },
+   {
+    "_name": "treasure84",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "sapphire"
+    },
+    "center": "0.4041 1.167 -5.982",
+    "radius": 0.1598
+   },
+   {
+    "_name": "treasure85",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "5.257 0.9383 -0.03839",
+    "radius": 0.2704
+   },
+   {
+    "_name": "treasure86",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-3.084 1.122 1.133",
+    "radius": 0.2348
+   },
+   {
+    "_name": "treasure87",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "5.208 0.1575 2.861",
+    "radius": 0.1575
+   },
+   {
+    "_name": "treasure88",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "4.547 0.1625 0.7794",
+    "radius": 0.1625
+   },
+   {
+    "_name": "treasure89",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "4.213 0.6625 -2.538",
+    "radius": 0.2449
+   },
+   {
+    "_name": "treasure90",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-3.87 0.2343 4.053",
+    "radius": 0.2343
+   },
+   {
+    "_name": "treasure91",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "-2.734 0.333 4.016",
+    "radius": 0.333
+   },
+   {
+    "_name": "treasure92",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-7.312 0.6863 -2.249",
+    "radius": 0.2987
+   },
+   {
+    "_name": "treasure93",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "3.426 0.6879 -2.452",
+    "radius": 0.1632
+   },
+   {
+    "_name": "treasure94",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-7.419 0.2479 -0.4346",
+    "radius": 0.2479
+   },
+   {
+    "_name": "treasure95",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ruby"
+    },
+    "center": "-4.24 0.5387 -4.707",
+    "radius": 0.2469
+   },
+   {
+    "_name": "treasure96",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-4.733 0.262 -0.2906",
+    "radius": 0.262
+   },
+   {
+    "_name": "treasure97",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-3.818 0.9302 -4.461",
+    "radius": 0.379
+   },
+   {
+    "_name": "treasure98",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ruby"
+    },
+    "center": "1.912 0.1825 -6.162",
+    "radius": 0.1825
+   },
+   {
+    "_name": "treasure99",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "-1.628 0.181 1.816",
+    "radius": 0.181
+   },
+   {
+    "_name": "treasure100",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-1.549 0.7759 3.93",
+    "radius": 0.33
+   },
+   {
+    "_name": "treasure101",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "-2.03 0.9835 -3.8",
+    "radius": 0.2981
+   },
+   {
+    "_name": "treasure102",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-3.235 1.509 1.08",
+    "radius": 0.1844
+   },
+   {
+    "_name": "treasure103",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-4.278 1.472 2.034",
+    "radius": 0.2959
+   },
+   {
+    "_name": "treasure104",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-2.671 0.644 3.513",
+    "radius": 0.2613
+   },
+   {
+    "_name": "treasure105",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "0.3203 1.297 2.737",
+    "radius": 0.3737
+   },
+   {
+    "_name": "treasure106",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-1.248 0.2206 -6.774",
+    "radius": 0.2206
+   },
+   {
+    "_name": "treasure107",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "6.008 0.2375 2.107",
+    "radius": 0.2375
+   },
+   {
+    "_name": "treasure108",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.402 0.2314 -3.206",
+    "radius": 0.2314
+   },
+   {
+    "_name": "treasure109",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.231 0.5859 4.294",
+    "radius": 0.2079
+   },
+   {
+    "_name": "treasure110",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-6.747 0.2006 1.251",
+    "radius": 0.2006
+   },
+   {
+    "_name": "treasure111",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-7.21 0.389 -0.6681",
+    "radius": 0.0959
+   },
+   {
+    "_name": "treasure112",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ruby"
+    },
+    "center": "-5.045 0.6965 -0.5284",
+    "radius": 0.3232
+   },
+   {
+    "_name": "treasure113",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-6.876 0.1885 -3.134",
+    "radius": 0.1885
+   },
+   {
+    "_name": "treasure114",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ruby"
+    },
+    "center": "-6.405 0.3073 -0.7158",
+    "radius": 0.3073
+   },
+   {
+    "_name": "treasure115",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "3.753 0.9892 1.555",
+    "radius": 0.3227
+   },
+   {
+    "_name": "treasure116",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "0.005628 0.8198 3.885",
+    "radius": 0.3505
+   },
+   {
+    "_name": "treasure117",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-3.284 0.1812 -2.739",
+    "radius": 0.1812
+   },
+   {
+    "_name": "treasure118",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "5.905 0.3051 0.7213",
+    "radius": 0.3051
+   },
+   {
+    "_name": "treasure119",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-6.363 0.1263 1.796",
+    "radius": 0.1263
+   },
+   {
+    "_name": "treasure120",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-1.468 1.153 -3.853",
+    "radius": 0.2217
+   },
+   {
+    "_name": "treasure121",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "emerald"
+    },
+    "center": "4.083 1.226 -1.159",
+    "radius": 0.4131
+   },
+   {
+    "_name": "treasure122",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "3.67 0.1409 3.211",
+    "radius": 0.1409
+   },
+   {
+    "_name": "treasure123",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "6.808 0.1253 0.6842",
+    "radius": 0.1253
+   },
+   {
+    "_name": "treasure124",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "5.345 0.2317 1.417",
+    "radius": 0.2317
+   },
+   {
+    "_name": "treasure125",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "4.996 0.7294 -0.7871",
+    "radius": 0.4256
+   },
+   {
+    "_name": "treasure126",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.566 0.2431 -4.713",
+    "radius": 0.2431
+   },
+   {
+    "_name": "treasure127",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "6.877 0.1447 -1.682",
+    "radius": 0.1447
+   },
+   {
+    "_name": "treasure128",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-1.116 1.118 3.607",
+    "radius": 0.3094
+   },
+   {
+    "_name": "treasure129",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-5.79 0.1953 -4.202",
+    "radius": 0.1953
+   },
+   {
+    "_name": "treasure130",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-4.884 0.108 -5.08",
+    "radius": 0.108
+   },
+   {
+    "_name": "treasure131",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-2.204 1.146 -3.336",
+    "radius": 0.2241
+   },
+   {
+    "_name": "treasure132",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-1.106 1.329 -4.133",
+    "radius": 0.2684
+   },
+   {
+    "_name": "treasure133",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.715 0.3852 -5.657",
+    "radius": 0.3852
+   },
+   {
+    "_name": "treasure134",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "-2.837 0.3398 2.319",
+    "radius": 0.3398
+   },
+   {
+    "_name": "treasure135",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-3.788 0.5728 -3.493",
+    "radius": 0.2654
+   },
+   {
+    "_name": "treasure136",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ruby"
+    },
+    "center": "-5.992 0.683 -0.9399",
+    "radius": 0.2943
+   },
+   {
+    "_name": "treasure137",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "1.368 1.073 4.423",
+    "radius": 0.3145
+   },
+   {
+    "_name": "treasure138",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "paleGold"
+    },
+    "center": "-3.122 1.047 2.142",
+    "radius": 0.4423
+   },
+   {
+    "_name": "treasure139",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.18 0.5496 -4.561",
+    "radius": 0.2498
+   }
+  ],
+  "_bgColor": "0.05 0.05 0.07"
+ }
+}

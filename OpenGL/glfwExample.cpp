@@ -129,7 +129,14 @@ int main(int argc, char *argv[]) {
     const float mouseTurnSpeed = glm::radians(0.15f);   // per pixel dragged
 
     // The shaders handle one point light. Fall back to a white light at the camera if the scene has none
-    GLLight light = sceneData.lights.empty() ? GLLight{flycam.pos(), glm::vec3(1.0f)} : sceneData.lights.front();
+    const GLLight sceneLight = sceneData.lights.empty() ? GLLight{flycam.pos(), glm::vec3(1.0f)} : sceneData.lights.front();
+    GLLight light = sceneLight;
+
+    // L: the light circles the middle of the scene (at its own height and distance), like a torch being carried
+    // around. Off at start, so the first frame still matches the ray tracer
+    bool lightOrbiting = false, lightKeyPressed = false;
+    float lightAngle = 0.0f;
+    const float lightOrbitSpeed = glm::radians(30.0f); // per second
     if (sceneData.lights.size() > 1)
         std::cerr << "Scene has " << sceneData.lights.size() << " lights, only the first is used" << std::endl;
 
@@ -266,6 +273,16 @@ int main(int argc, char *argv[]) {
         } else dragging = false;
         lastMouseX = mouseX, lastMouseY = mouseY;
         flycam.rotate(turnYaw, turnPitch);
+
+        bool lDown = down(GLFW_KEY_L);
+        if (lDown && !lightKeyPressed) lightOrbiting = !lightOrbiting;
+        lightKeyPressed = lDown;
+        if (lightOrbiting) {
+            lightAngle += lightOrbitSpeed * dt;
+            const glm::vec3 offset = sceneLight.pos - sceneCenter;
+            const float c = std::cos(lightAngle), s = std::sin(lightAngle);
+            light.pos = sceneCenter + glm::vec3(c * offset.x + s * offset.z, offset.y, -s * offset.x + c * offset.z);
+        }
 
         // R: back to the scene file's camera
         if (down(GLFW_KEY_R)) flycam.reset();

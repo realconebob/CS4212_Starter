@@ -99,6 +99,7 @@ The camera starts exactly where the scene file puts it. Movement speed scales wi
 | E / Q | Move up / down |
 | Shift (held) | Move 4x faster |
 | R | Reset to the scene's camera |
+| L | Start/stop the light circling the scene |
 | F | Cycle shading: each material's own model, then Lambertian, Blinn-Phong and normals for everything |
 | P | Save a screenshot to `opengl_<scene>_<n>.png` in the current folder |
 | T (held) | Print FPS |
@@ -128,6 +129,18 @@ Both renderers read the camera, light and materials from the same file through `
 - **Anti-aliasing differs.** The ray tracer jitters `s x s` rays per pixel. The rasterizer uses 4x MSAA, which only smooths geometry edges.
 - **One light.** The shaders handle a single point light (the first in the file). Scenes with more lights look darker than in the ray tracer.
 - **Shapes the ray tracer can't load.** `box` and `mesh` shapes throw in the ray tracer's `SceneLoader::finalize()`, but the rasterizer draws them.
+
+### Creative scene: the dragon's hoard
+
+`scenes/dragonHoard.json`: the Stanford dragon (100k triangles) curled up on a pile of 140 gold coins and gems (Blinn-Phong spheres), in a stone room built from boxes. About 656k triangles in total. Press **L** and the light circles the room like a torch being carried around, so the highlights sweep across the gold and the dragon goes from fully lit to silhouetted against the back wall. Fly around with the usual controls.
+
+```bash
+./buildO3/OpenGL/glfwExample scenes/dragonHoard.json
+```
+
+| Scene camera | Light behind the dragon (L) |
+|---|---|
+| ![Dragon's hoard](docs/silver/dragonHoard.png) | ![Backlit](docs/silver/dragonHoard_backlit.png) |
 
 ## Running ts_gold
 
