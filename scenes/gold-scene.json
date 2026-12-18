@@ -1,0 +1,5908 @@
+{
+ "scene": {
+  "camera": [
+   {
+    "_name": "main",
+    "_type": "perspective",
+    "position": "0 4 0",
+    "lookatPoint": "0 4 -1",
+    "focalLength": 1.0,
+    "imagePlaneWidth": 0.5
+   }
+  ],
+  "light": [
+   {
+    "_type": "point",
+    "position": "40 90 50",
+    "intensity": "1 0.95 0.85"
+   }
+  ],
+  "shader": [
+   {
+    "_name": "water",
+    "_type": "Mirror",
+    "diffuse": "1 1 1",
+    "roughness": 0.01
+   },
+   {
+    "_name": "sand",
+    "_type": "Lambertian",
+    "diffuse": "0.9 0.8 0.55"
+   },
+   {
+    "_name": "wetSand",
+    "_type": "Lambertian",
+    "diffuse": "0.7 0.6 0.4"
+   },
+   {
+    "_name": "bark",
+    "_type": "Lambertian",
+    "diffuse": "0.45 0.3 0.15"
+   },
+   {
+    "_name": "frond",
+    "_type": "Lambertian",
+    "diffuse": "0.15 0.6 0.2"
+   },
+   {
+    "_name": "ballRed",
+    "_type": "Lambertian",
+    "diffuse": "0.9 0.15 0.1"
+   },
+   {
+    "_name": "ballWhite",
+    "_type": "Lambertian",
+    "diffuse": "0.95 0.95 0.9"
+   },
+   {
+    "_name": "rock",
+    "_type": "Lambertian",
+    "diffuse": "0.4 0.38 0.36"
+   },
+   {
+    "_name": "coconut",
+    "_type": "Lambertian",
+    "diffuse": "0.35 0.22 0.1"
+   },
+   {
+    "_name": "seabed",
+    "_type": "Lambertian",
+    "diffuse": "0.2 0.45 0.5"
+   },
+   {
+    "_name": "wreckWood",
+    "_type": "Lambertian",
+    "diffuse": "0.25 0.2 0.15"
+   },
+   {
+    "_name": "coralPink",
+    "_type": "Lambertian",
+    "diffuse": "0.95 0.4 0.5"
+   },
+   {
+    "_name": "coralOrange",
+    "_type": "Lambertian",
+    "diffuse": "0.95 0.55 0.15"
+   },
+   {
+    "_name": "kelp",
+    "_type": "Lambertian",
+    "diffuse": "0.1 0.45 0.25"
+   },
+   {
+    "_name": "fish",
+    "_type": "Lambertian",
+    "diffuse": "1 0.85 0.1"
+   },
+   {
+    "_name": "fishBlue",
+    "_type": "Lambertian",
+    "diffuse": "0.2 0.4 0.95"
+   },
+   {
+    "_name": "gold",
+    "_type": "BlinnPhong",
+    "diffuse": "0.75 0.52 0.1",
+    "specular": "1 0.85 0.45",
+    "phongExp": 96
+   },
+   {
+    "_name": "chest",
+    "_type": "Lambertian",
+    "diffuse": "0.4 0.25 0.1"
+   },
+   {
+    "_name": "ghostHull",
+    "_type": "Lambertian",
+    "diffuse": "0.55 0.55 0.75"
+   },
+   {
+    "_name": "ghostSail",
+    "_type": "Lambertian",
+    "diffuse": "0.95 0.9 1"
+   },
+   {
+    "_name": "ghostPalm",
+    "_type": "Lambertian",
+    "diffuse": "0.7 0.9 0.85"
+   },
+   {
+    "_name": "hazeLow",
+    "_type": "Lambertian",
+    "diffuse": "0.98 0.85 0.75"
+   },
+   {
+    "_name": "hazeHigh",
+    "_type": "Lambertian",
+    "diffuse": "0.6 0.75 0.95"
+   }
+  ],
+  "shape": [
+   {
+    "_name": "seaFara",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "water"
+    },
+    "v0": "-200 0 -14",
+    "v1": "200 0 -14",
+    "v2": "200 0 -220"
+   },
+   {
+    "_name": "seaFarb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "water"
+    },
+    "v0": "-200 0 -14",
+    "v1": "200 0 -220",
+    "v2": "-200 0 -220"
+   },
+   {
+    "_name": "seaLa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "water"
+    },
+    "v0": "-200 0 12",
+    "v1": "-10 0 12",
+    "v2": "-10 0 -14"
+   },
+   {
+    "_name": "seaLb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "water"
+    },
+    "v0": "-200 0 12",
+    "v1": "-10 0 -14",
+    "v2": "-200 0 -14"
+   },
+   {
+    "_name": "seaRa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "water"
+    },
+    "v0": "10 0 12",
+    "v1": "200 0 12",
+    "v2": "200 0 -14"
+   },
+   {
+    "_name": "seaRb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "water"
+    },
+    "v0": "10 0 12",
+    "v1": "200 0 -14",
+    "v2": "10 0 -14"
+   },
+   {
+    "_name": "seabeda",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "seabed"
+    },
+    "v0": "-200 -12 12",
+    "v1": "200 -12 12",
+    "v2": "200 -12 -220"
+   },
+   {
+    "_name": "seabedb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "seabed"
+    },
+    "v0": "-200 -12 12",
+    "v1": "200 -12 -220",
+    "v2": "-200 -12 -220"
+   },
+   {
+    "_name": "island_ta",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-45 3 -75",
+    "v1": "-45 3 -45",
+    "v2": "45 3 -45"
+   },
+   {
+    "_name": "island_tb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-45 3 -75",
+    "v1": "45 3 -45",
+    "v2": "45 3 -75"
+   },
+   {
+    "_name": "island_la",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-45 -12 -75",
+    "v1": "-45 -12 -45",
+    "v2": "-45 3 -45"
+   },
+   {
+    "_name": "island_lb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-45 -12 -75",
+    "v1": "-45 3 -45",
+    "v2": "-45 3 -75"
+   },
+   {
+    "_name": "island_ra",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "45 -12 -75",
+    "v1": "45 3 -75",
+    "v2": "45 3 -45"
+   },
+   {
+    "_name": "island_rb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "45 -12 -75",
+    "v1": "45 3 -45",
+    "v2": "45 -12 -45"
+   },
+   {
+    "_name": "island_fa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-45 -12 -45",
+    "v1": "45 -12 -45",
+    "v2": "45 3 -45"
+   },
+   {
+    "_name": "island_fb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-45 -12 -45",
+    "v1": "45 3 -45",
+    "v2": "-45 3 -45"
+   },
+   {
+    "_name": "beacha",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-45 0 -38",
+    "v1": "45 0 -38",
+    "v2": "45 3 -45"
+   },
+   {
+    "_name": "beachb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-45 0 -38",
+    "v1": "45 3 -45",
+    "v2": "-45 3 -45"
+   },
+   {
+    "_name": "beachL",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-45 0 -38",
+    "v1": "-45 3 -45",
+    "v2": "-45 0 -45"
+   },
+   {
+    "_name": "beachR",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "45 0 -38",
+    "v1": "45 0 -45",
+    "v2": "45 3 -45"
+   },
+   {
+    "_name": "palm0_t0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-12 3 -52",
+    "radius": 0.45
+   },
+   {
+    "_name": "palm0_t1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-11.99 3.571 -52",
+    "radius": 0.4357
+   },
+   {
+    "_name": "palm0_t2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-11.96 4.143 -51.98",
+    "radius": 0.4214
+   },
+   {
+    "_name": "palm0_t3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-11.91 4.714 -51.96",
+    "radius": 0.4071
+   },
+   {
+    "_name": "palm0_t4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-11.84 5.286 -51.93",
+    "radius": 0.3929
+   },
+   {
+    "_name": "palm0_t5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-11.74 5.857 -51.9",
+    "radius": 0.3786
+   },
+   {
+    "_name": "palm0_t6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-11.63 6.429 -51.85",
+    "radius": 0.3643
+   },
+   {
+    "_name": "palm0_t7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-11.5 7 -51.8",
+    "radius": 0.35
+   },
+   {
+    "_name": "palm0_t8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-11.35 7.571 -51.74",
+    "radius": 0.3357
+   },
+   {
+    "_name": "palm0_t9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-11.17 8.143 -51.67",
+    "radius": 0.3214
+   },
+   {
+    "_name": "palm0_t10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-10.98 8.714 -51.59",
+    "radius": 0.3071
+   },
+   {
+    "_name": "palm0_t11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-10.77 9.286 -51.51",
+    "radius": 0.2929
+   },
+   {
+    "_name": "palm0_t12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-10.53 9.857 -51.41",
+    "radius": 0.2786
+   },
+   {
+    "_name": "palm0_t13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-10.28 10.43 -51.31",
+    "radius": 0.2643
+   },
+   {
+    "_name": "palm0_t14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-10 11 -51.2",
+    "radius": 0.25
+   },
+   {
+    "_name": "palm0_f0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-8.164 11.6 -49.69",
+    "v2": "-5.988 9.2 -49.96"
+   },
+   {
+    "_name": "palm0_f0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-5.988 9.2 -49.96",
+    "v2": "-7.632 11.6 -51.41"
+   },
+   {
+    "_name": "palm0_f1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-10.04 11.6 -48.82",
+    "v2": "-8.469 9.2 -47.29"
+   },
+   {
+    "_name": "palm0_f1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-8.469 9.2 -47.29",
+    "v2": "-8.36 11.6 -49.48"
+   },
+   {
+    "_name": "palm0_f2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-11.88 11.6 -49.75",
+    "v2": "-12.1 9.2 -47.56"
+   },
+   {
+    "_name": "palm0_f2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-12.1 9.2 -47.56",
+    "v2": "-10.32 11.6 -48.85"
+   },
+   {
+    "_name": "palm0_f3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-12.31 11.6 -51.76",
+    "v2": "-14.15 9.2 -50.58"
+   },
+   {
+    "_name": "palm0_f3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-14.15 9.2 -50.58",
+    "v2": "-12.04 11.6 -49.98"
+   },
+   {
+    "_name": "palm0_f4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-11 11.6 -53.36",
+    "v2": "-13.08 9.2 -54.06"
+   },
+   {
+    "_name": "palm0_f4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-13.08 9.2 -54.06",
+    "v2": "-12.22 11.6 -52.04"
+   },
+   {
+    "_name": "palm0_f5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-8.936 11.6 -53.33",
+    "v2": "-9.683 9.2 -55.39"
+   },
+   {
+    "_name": "palm0_f5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-9.683 9.2 -55.39",
+    "v2": "-10.73 11.6 -53.46"
+   },
+   {
+    "_name": "palm0_f6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-7.675 11.6 -51.69",
+    "v2": "-6.528 9.2 -53.56"
+   },
+   {
+    "_name": "palm0_f6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-10 11 -51.2",
+    "v1": "-6.528 9.2 -53.56",
+    "v2": "-8.688 11.6 -53.18"
+   },
+   {
+    "_name": "palm0_coco0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "-9.5 10.4 -51.2",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm0_coco1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "-10.25 10.4 -50.77",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm0_coco2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "-10.25 10.4 -51.64",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm1_t0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7 3 -58",
+    "radius": 0.45
+   },
+   {
+    "_name": "palm1_t1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.007 3.679 -58",
+    "radius": 0.4357
+   },
+   {
+    "_name": "palm1_t2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.029 4.357 -58",
+    "radius": 0.4214
+   },
+   {
+    "_name": "palm1_t3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.065 5.036 -58",
+    "radius": 0.4071
+   },
+   {
+    "_name": "palm1_t4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.116 5.714 -58",
+    "radius": 0.3929
+   },
+   {
+    "_name": "palm1_t5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.182 6.393 -58",
+    "radius": 0.3786
+   },
+   {
+    "_name": "palm1_t6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.262 7.071 -58",
+    "radius": 0.3643
+   },
+   {
+    "_name": "palm1_t7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.356 7.75 -58",
+    "radius": 0.35
+   },
+   {
+    "_name": "palm1_t8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.465 8.429 -58",
+    "radius": 0.3357
+   },
+   {
+    "_name": "palm1_t9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.589 9.107 -58",
+    "radius": 0.3214
+   },
+   {
+    "_name": "palm1_t10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.727 9.786 -58",
+    "radius": 0.3071
+   },
+   {
+    "_name": "palm1_t11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-7.88 10.46 -58",
+    "radius": 0.2929
+   },
+   {
+    "_name": "palm1_t12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-8.047 11.14 -58",
+    "radius": 0.2786
+   },
+   {
+    "_name": "palm1_t13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-8.229 11.82 -58",
+    "radius": 0.2643
+   },
+   {
+    "_name": "palm1_t14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "-8.425 12.5 -58",
+    "radius": 0.25
+   },
+   {
+    "_name": "palm1_f0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-6.589 13.1 -56.49",
+    "v2": "-4.413 10.7 -56.76"
+   },
+   {
+    "_name": "palm1_f0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-4.413 10.7 -56.76",
+    "v2": "-6.057 13.1 -58.21"
+   },
+   {
+    "_name": "palm1_f1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-8.461 13.1 -55.62",
+    "v2": "-6.894 10.7 -54.09"
+   },
+   {
+    "_name": "palm1_f1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-6.894 10.7 -54.09",
+    "v2": "-6.785 13.1 -56.28"
+   },
+   {
+    "_name": "palm1_f2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-10.31 13.1 -56.55",
+    "v2": "-10.53 10.7 -54.36"
+   },
+   {
+    "_name": "palm1_f2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-10.53 10.7 -54.36",
+    "v2": "-8.747 13.1 -55.65"
+   },
+   {
+    "_name": "palm1_f3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-10.73 13.1 -58.56",
+    "v2": "-12.58 10.7 -57.38"
+   },
+   {
+    "_name": "palm1_f3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-12.58 10.7 -57.38",
+    "v2": "-10.47 13.1 -56.78"
+   },
+   {
+    "_name": "palm1_f4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-9.424 13.1 -60.16",
+    "v2": "-11.5 10.7 -60.86"
+   },
+   {
+    "_name": "palm1_f4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-11.5 10.7 -60.86",
+    "v2": "-10.65 13.1 -58.84"
+   },
+   {
+    "_name": "palm1_f5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-7.361 13.1 -60.13",
+    "v2": "-8.108 10.7 -62.19"
+   },
+   {
+    "_name": "palm1_f5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-8.108 10.7 -62.19",
+    "v2": "-9.156 13.1 -60.26"
+   },
+   {
+    "_name": "palm1_f6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-6.1 13.1 -58.49",
+    "v2": "-4.953 10.7 -60.36"
+   },
+   {
+    "_name": "palm1_f6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "-8.425 12.5 -58",
+    "v1": "-4.953 10.7 -60.36",
+    "v2": "-7.113 13.1 -59.98"
+   },
+   {
+    "_name": "palm1_coco0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "-7.925 11.9 -58",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm1_coco1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "-8.677 11.9 -57.57",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm1_coco2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "-8.67 11.9 -58.44",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm2_t0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "9 3 -54",
+    "radius": 0.45
+   },
+   {
+    "_name": "palm2_t1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "8.989 3.536 -54",
+    "radius": 0.4357
+   },
+   {
+    "_name": "palm2_t2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "8.954 4.071 -53.99",
+    "radius": 0.4214
+   },
+   {
+    "_name": "palm2_t3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "8.897 4.607 -53.98",
+    "radius": 0.4071
+   },
+   {
+    "_name": "palm2_t4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "8.816 5.143 -53.97",
+    "radius": 0.3929
+   },
+   {
+    "_name": "palm2_t5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "8.713 5.679 -53.95",
+    "radius": 0.3786
+   },
+   {
+    "_name": "palm2_t6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "8.587 6.214 -53.93",
+    "radius": 0.3643
+   },
+   {
+    "_name": "palm2_t7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "8.438 6.75 -53.91",
+    "radius": 0.35
+   },
+   {
+    "_name": "palm2_t8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "8.265 7.286 -53.88",
+    "radius": 0.3357
+   },
+   {
+    "_name": "palm2_t9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "8.07 7.821 -53.85",
+    "radius": 0.3214
+   },
+   {
+    "_name": "palm2_t10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "7.852 8.357 -53.81",
+    "radius": 0.3071
+   },
+   {
+    "_name": "palm2_t11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "7.611 8.893 -53.77",
+    "radius": 0.2929
+   },
+   {
+    "_name": "palm2_t12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "7.347 9.429 -53.72",
+    "radius": 0.2786
+   },
+   {
+    "_name": "palm2_t13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "7.06 9.964 -53.68",
+    "radius": 0.2643
+   },
+   {
+    "_name": "palm2_t14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "6.75 10.5 -53.62",
+    "radius": 0.25
+   },
+   {
+    "_name": "palm2_f0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "8.586 11.1 -52.12",
+    "v2": "10.76 8.7 -52.38"
+   },
+   {
+    "_name": "palm2_f0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "10.76 8.7 -52.38",
+    "v2": "9.118 11.1 -53.83"
+   },
+   {
+    "_name": "palm2_f1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "6.714 11.1 -51.25",
+    "v2": "8.281 8.7 -49.71"
+   },
+   {
+    "_name": "palm2_f1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "8.281 8.7 -49.71",
+    "v2": "8.39 11.1 -51.9"
+   },
+   {
+    "_name": "palm2_f2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "4.869 11.1 -52.17",
+    "v2": "4.647 8.7 -49.99"
+   },
+   {
+    "_name": "palm2_f2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "4.647 8.7 -49.99",
+    "v2": "6.428 11.1 -51.27"
+   },
+   {
+    "_name": "palm2_f3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "4.441 11.1 -54.19",
+    "v2": "2.596 8.7 -53"
+   },
+   {
+    "_name": "palm2_f3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "2.596 8.7 -53",
+    "v2": "4.708 11.1 -52.41"
+   },
+   {
+    "_name": "palm2_f4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "5.751 11.1 -55.78",
+    "v2": "3.673 8.7 -56.48"
+   },
+   {
+    "_name": "palm2_f4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "3.673 8.7 -56.48",
+    "v2": "4.526 11.1 -54.46"
+   },
+   {
+    "_name": "palm2_f5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "7.814 11.1 -55.75",
+    "v2": "7.067 8.7 -57.81"
+   },
+   {
+    "_name": "palm2_f5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "7.067 8.7 -57.81",
+    "v2": "6.019 11.1 -55.89"
+   },
+   {
+    "_name": "palm2_f6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "9.075 11.1 -54.12",
+    "v2": "10.22 8.7 -55.99"
+   },
+   {
+    "_name": "palm2_f6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "6.75 10.5 -53.62",
+    "v1": "10.22 8.7 -55.99",
+    "v2": "8.062 11.1 -55.61"
+   },
+   {
+    "_name": "palm2_coco0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "7.25 9.9 -53.62",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm2_coco1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "6.498 9.9 -53.19",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm2_coco2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "6.505 9.9 -54.06",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm3_t0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16 3 -62",
+    "radius": 0.45
+   },
+   {
+    "_name": "palm3_t1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16 3.643 -62",
+    "radius": 0.4357
+   },
+   {
+    "_name": "palm3_t2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.02 4.286 -62.02",
+    "radius": 0.4214
+   },
+   {
+    "_name": "palm3_t3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.04 4.929 -62.04",
+    "radius": 0.4071
+   },
+   {
+    "_name": "palm3_t4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.07 5.571 -62.07",
+    "radius": 0.3929
+   },
+   {
+    "_name": "palm3_t5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.11 6.214 -62.11",
+    "radius": 0.3786
+   },
+   {
+    "_name": "palm3_t6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.17 6.857 -62.17",
+    "radius": 0.3643
+   },
+   {
+    "_name": "palm3_t7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.23 7.5 -62.23",
+    "radius": 0.35
+   },
+   {
+    "_name": "palm3_t8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.29 8.143 -62.29",
+    "radius": 0.3357
+   },
+   {
+    "_name": "palm3_t9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.37 8.786 -62.37",
+    "radius": 0.3214
+   },
+   {
+    "_name": "palm3_t10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.46 9.429 -62.46",
+    "radius": 0.3071
+   },
+   {
+    "_name": "palm3_t11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.56 10.07 -62.56",
+    "radius": 0.2929
+   },
+   {
+    "_name": "palm3_t12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.66 10.71 -62.66",
+    "radius": 0.2786
+   },
+   {
+    "_name": "palm3_t13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.78 11.36 -62.78",
+    "radius": 0.2643
+   },
+   {
+    "_name": "palm3_t14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "bark"
+    },
+    "center": "16.9 12 -62.9",
+    "radius": 0.25
+   },
+   {
+    "_name": "palm3_f0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "18.74 12.6 -61.39",
+    "v2": "20.91 10.2 -61.66"
+   },
+   {
+    "_name": "palm3_f0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "20.91 10.2 -61.66",
+    "v2": "19.27 12.6 -63.11"
+   },
+   {
+    "_name": "palm3_f1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "16.86 12.6 -60.52",
+    "v2": "18.43 10.2 -58.99"
+   },
+   {
+    "_name": "palm3_f1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "18.43 10.2 -58.99",
+    "v2": "18.54 12.6 -61.18"
+   },
+   {
+    "_name": "palm3_f2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "15.02 12.6 -61.45",
+    "v2": "14.8 10.2 -59.26"
+   },
+   {
+    "_name": "palm3_f2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "14.8 10.2 -59.26",
+    "v2": "16.58 12.6 -60.55"
+   },
+   {
+    "_name": "palm3_f3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "14.59 12.6 -63.46",
+    "v2": "12.75 10.2 -62.28"
+   },
+   {
+    "_name": "palm3_f3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "12.75 10.2 -62.28",
+    "v2": "14.86 12.6 -61.68"
+   },
+   {
+    "_name": "palm3_f4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "15.9 12.6 -65.06",
+    "v2": "13.82 10.2 -65.76"
+   },
+   {
+    "_name": "palm3_f4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "13.82 10.2 -65.76",
+    "v2": "14.68 12.6 -63.74"
+   },
+   {
+    "_name": "palm3_f5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "17.96 12.6 -65.03",
+    "v2": "17.22 10.2 -67.09"
+   },
+   {
+    "_name": "palm3_f5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "17.22 10.2 -67.09",
+    "v2": "16.17 12.6 -65.16"
+   },
+   {
+    "_name": "palm3_f6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "19.23 12.6 -63.39",
+    "v2": "20.37 10.2 -65.26"
+   },
+   {
+    "_name": "palm3_f6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "frond"
+    },
+    "v0": "16.9 12 -62.9",
+    "v1": "20.37 10.2 -65.26",
+    "v2": "18.21 12.6 -64.88"
+   },
+   {
+    "_name": "palm3_coco0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "17.4 11.4 -62.9",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm3_coco1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "16.65 11.4 -62.47",
+    "radius": 0.3
+   },
+   {
+    "_name": "palm3_coco2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coconut"
+    },
+    "center": "16.65 11.4 -63.34",
+    "radius": 0.3
+   },
+   {
+    "_name": "ball",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ballRed"
+    },
+    "center": "3 3.9 -47",
+    "radius": 0.9
+   },
+   {
+    "_name": "tower0_ta",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 5 -48.4",
+    "v1": "-3.4 5 -47.6",
+    "v2": "-2.6 5 -47.6"
+   },
+   {
+    "_name": "tower0_tb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 5 -48.4",
+    "v1": "-2.6 5 -47.6",
+    "v2": "-2.6 5 -48.4"
+   },
+   {
+    "_name": "tower0_la",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -48.4",
+    "v1": "-3.4 3 -47.6",
+    "v2": "-3.4 5 -47.6"
+   },
+   {
+    "_name": "tower0_lb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -48.4",
+    "v1": "-3.4 5 -47.6",
+    "v2": "-3.4 5 -48.4"
+   },
+   {
+    "_name": "tower0_ra",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-2.6 3 -48.4",
+    "v1": "-2.6 5 -48.4",
+    "v2": "-2.6 5 -47.6"
+   },
+   {
+    "_name": "tower0_rb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-2.6 3 -48.4",
+    "v1": "-2.6 5 -47.6",
+    "v2": "-2.6 3 -47.6"
+   },
+   {
+    "_name": "tower0_fa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -47.6",
+    "v1": "-2.6 3 -47.6",
+    "v2": "-2.6 5 -47.6"
+   },
+   {
+    "_name": "tower0_fb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -47.6",
+    "v1": "-2.6 5 -47.6",
+    "v2": "-3.4 5 -47.6"
+   },
+   {
+    "_name": "tower0_ka",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -48.4",
+    "v1": "-3.4 5 -48.4",
+    "v2": "-2.6 5 -48.4"
+   },
+   {
+    "_name": "tower0_kb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -48.4",
+    "v1": "-2.6 5 -48.4",
+    "v2": "-2.6 3 -48.4"
+   },
+   {
+    "_name": "towerTop0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "center": "-3 5.2 -48",
+    "radius": 0.45
+   },
+   {
+    "_name": "tower1_ta",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 5 -48.4",
+    "v1": "-1.4 5 -47.6",
+    "v2": "-0.6 5 -47.6"
+   },
+   {
+    "_name": "tower1_tb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 5 -48.4",
+    "v1": "-0.6 5 -47.6",
+    "v2": "-0.6 5 -48.4"
+   },
+   {
+    "_name": "tower1_la",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -48.4",
+    "v1": "-1.4 3 -47.6",
+    "v2": "-1.4 5 -47.6"
+   },
+   {
+    "_name": "tower1_lb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -48.4",
+    "v1": "-1.4 5 -47.6",
+    "v2": "-1.4 5 -48.4"
+   },
+   {
+    "_name": "tower1_ra",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-0.6 3 -48.4",
+    "v1": "-0.6 5 -48.4",
+    "v2": "-0.6 5 -47.6"
+   },
+   {
+    "_name": "tower1_rb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-0.6 3 -48.4",
+    "v1": "-0.6 5 -47.6",
+    "v2": "-0.6 3 -47.6"
+   },
+   {
+    "_name": "tower1_fa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -47.6",
+    "v1": "-0.6 3 -47.6",
+    "v2": "-0.6 5 -47.6"
+   },
+   {
+    "_name": "tower1_fb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -47.6",
+    "v1": "-0.6 5 -47.6",
+    "v2": "-1.4 5 -47.6"
+   },
+   {
+    "_name": "tower1_ka",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -48.4",
+    "v1": "-1.4 5 -48.4",
+    "v2": "-0.6 5 -48.4"
+   },
+   {
+    "_name": "tower1_kb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -48.4",
+    "v1": "-0.6 5 -48.4",
+    "v2": "-0.6 3 -48.4"
+   },
+   {
+    "_name": "towerTop1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "center": "-1 5.2 -48",
+    "radius": 0.45
+   },
+   {
+    "_name": "tower2_ta",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 5 -50.4",
+    "v1": "-3.4 5 -49.6",
+    "v2": "-2.6 5 -49.6"
+   },
+   {
+    "_name": "tower2_tb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 5 -50.4",
+    "v1": "-2.6 5 -49.6",
+    "v2": "-2.6 5 -50.4"
+   },
+   {
+    "_name": "tower2_la",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -50.4",
+    "v1": "-3.4 3 -49.6",
+    "v2": "-3.4 5 -49.6"
+   },
+   {
+    "_name": "tower2_lb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -50.4",
+    "v1": "-3.4 5 -49.6",
+    "v2": "-3.4 5 -50.4"
+   },
+   {
+    "_name": "tower2_ra",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-2.6 3 -50.4",
+    "v1": "-2.6 5 -50.4",
+    "v2": "-2.6 5 -49.6"
+   },
+   {
+    "_name": "tower2_rb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-2.6 3 -50.4",
+    "v1": "-2.6 5 -49.6",
+    "v2": "-2.6 3 -49.6"
+   },
+   {
+    "_name": "tower2_fa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -49.6",
+    "v1": "-2.6 3 -49.6",
+    "v2": "-2.6 5 -49.6"
+   },
+   {
+    "_name": "tower2_fb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -49.6",
+    "v1": "-2.6 5 -49.6",
+    "v2": "-3.4 5 -49.6"
+   },
+   {
+    "_name": "tower2_ka",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -50.4",
+    "v1": "-3.4 5 -50.4",
+    "v2": "-2.6 5 -50.4"
+   },
+   {
+    "_name": "tower2_kb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-3.4 3 -50.4",
+    "v1": "-2.6 5 -50.4",
+    "v2": "-2.6 3 -50.4"
+   },
+   {
+    "_name": "towerTop2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "center": "-3 5.2 -50",
+    "radius": 0.45
+   },
+   {
+    "_name": "tower3_ta",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 5 -50.4",
+    "v1": "-1.4 5 -49.6",
+    "v2": "-0.6 5 -49.6"
+   },
+   {
+    "_name": "tower3_tb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 5 -50.4",
+    "v1": "-0.6 5 -49.6",
+    "v2": "-0.6 5 -50.4"
+   },
+   {
+    "_name": "tower3_la",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -50.4",
+    "v1": "-1.4 3 -49.6",
+    "v2": "-1.4 5 -49.6"
+   },
+   {
+    "_name": "tower3_lb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -50.4",
+    "v1": "-1.4 5 -49.6",
+    "v2": "-1.4 5 -50.4"
+   },
+   {
+    "_name": "tower3_ra",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-0.6 3 -50.4",
+    "v1": "-0.6 5 -50.4",
+    "v2": "-0.6 5 -49.6"
+   },
+   {
+    "_name": "tower3_rb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-0.6 3 -50.4",
+    "v1": "-0.6 5 -49.6",
+    "v2": "-0.6 3 -49.6"
+   },
+   {
+    "_name": "tower3_fa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -49.6",
+    "v1": "-0.6 3 -49.6",
+    "v2": "-0.6 5 -49.6"
+   },
+   {
+    "_name": "tower3_fb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -49.6",
+    "v1": "-0.6 5 -49.6",
+    "v2": "-1.4 5 -49.6"
+   },
+   {
+    "_name": "tower3_ka",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -50.4",
+    "v1": "-1.4 5 -50.4",
+    "v2": "-0.6 5 -50.4"
+   },
+   {
+    "_name": "tower3_kb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "sand"
+    },
+    "v0": "-1.4 3 -50.4",
+    "v1": "-0.6 5 -50.4",
+    "v2": "-0.6 3 -50.4"
+   },
+   {
+    "_name": "towerTop3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "center": "-1 5.2 -50",
+    "radius": 0.45
+   },
+   {
+    "_name": "keep_ta",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-2.6 4.4 -49.6",
+    "v1": "-2.6 4.4 -48.4",
+    "v2": "-1.4 4.4 -48.4"
+   },
+   {
+    "_name": "keep_tb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-2.6 4.4 -49.6",
+    "v1": "-1.4 4.4 -48.4",
+    "v2": "-1.4 4.4 -49.6"
+   },
+   {
+    "_name": "keep_la",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-2.6 3 -49.6",
+    "v1": "-2.6 3 -48.4",
+    "v2": "-2.6 4.4 -48.4"
+   },
+   {
+    "_name": "keep_lb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-2.6 3 -49.6",
+    "v1": "-2.6 4.4 -48.4",
+    "v2": "-2.6 4.4 -49.6"
+   },
+   {
+    "_name": "keep_ra",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-1.4 3 -49.6",
+    "v1": "-1.4 4.4 -49.6",
+    "v2": "-1.4 4.4 -48.4"
+   },
+   {
+    "_name": "keep_rb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-1.4 3 -49.6",
+    "v1": "-1.4 4.4 -48.4",
+    "v2": "-1.4 3 -48.4"
+   },
+   {
+    "_name": "keep_fa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-2.6 3 -48.4",
+    "v1": "-1.4 3 -48.4",
+    "v2": "-1.4 4.4 -48.4"
+   },
+   {
+    "_name": "keep_fb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-2.6 3 -48.4",
+    "v1": "-1.4 4.4 -48.4",
+    "v2": "-2.6 4.4 -48.4"
+   },
+   {
+    "_name": "keep_ka",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-2.6 3 -49.6",
+    "v1": "-2.6 4.4 -49.6",
+    "v2": "-1.4 4.4 -49.6"
+   },
+   {
+    "_name": "keep_kb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wetSand"
+    },
+    "v0": "-2.6 3 -49.6",
+    "v1": "-1.4 4.4 -49.6",
+    "v2": "-1.4 3 -49.6"
+   },
+   {
+    "_name": "rock0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "rock"
+    },
+    "center": "7.513 0.4693 -39.17",
+    "radius": 0.8519
+   },
+   {
+    "_name": "rock1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "rock"
+    },
+    "center": "16.26 0.589 -38.89",
+    "radius": 0.8708
+   },
+   {
+    "_name": "rock2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "rock"
+    },
+    "center": "32.21 0.2421 -38.55",
+    "radius": 0.7338
+   },
+   {
+    "_name": "rock3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "rock"
+    },
+    "center": "-26.61 0.4107 -38.89",
+    "radius": 0.776
+   },
+   {
+    "_name": "rock4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "rock"
+    },
+    "center": "-3.535 0.5233 -38.65",
+    "radius": 0.5255
+   },
+   {
+    "_name": "rock5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "rock"
+    },
+    "center": "16.2 0.6823 -39.4",
+    "radius": 0.856
+   },
+   {
+    "_name": "rock6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "rock"
+    },
+    "center": "-6.034 0.2387 -38.88",
+    "radius": 0.8877
+   },
+   {
+    "_name": "rock7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "rock"
+    },
+    "center": "35.42 0.4824 -38.79",
+    "radius": 0.8354
+   },
+   {
+    "_name": "rock8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "rock"
+    },
+    "center": "-24.55 0.3418 -39.11",
+    "radius": 0.9976
+   },
+   {
+    "_name": "hullL0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-2.604 -12 -18.06",
+    "v1": "-2.104 -12 -18.06",
+    "v2": "-2.104 -11.19 -17.32"
+   },
+   {
+    "_name": "hullL0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-2.604 -12 -18.06",
+    "v1": "-2.104 -11.19 -17.32",
+    "v2": "-2.604 -11.19 -17.32"
+   },
+   {
+    "_name": "hullR0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-2.604 -12 -18.43",
+    "v1": "-2.604 -11.19 -19.24",
+    "v2": "-2.104 -11.19 -19.24"
+   },
+   {
+    "_name": "hullR0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-2.604 -12 -18.43",
+    "v1": "-2.104 -11.19 -19.24",
+    "v2": "-2.104 -12 -18.43"
+   },
+   {
+    "_name": "hullL1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-2.073 -12 -18.06",
+    "v1": "-1.572 -12 -18.06",
+    "v2": "-1.572 -11.19 -17.32"
+   },
+   {
+    "_name": "hullL1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-2.073 -12 -18.06",
+    "v1": "-1.572 -11.19 -17.32",
+    "v2": "-2.073 -11.19 -17.32"
+   },
+   {
+    "_name": "hullR1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-2.073 -12 -18.43",
+    "v1": "-2.073 -11.26 -19.24",
+    "v2": "-1.572 -11.26 -19.24"
+   },
+   {
+    "_name": "hullR1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-2.073 -12 -18.43",
+    "v1": "-1.572 -11.26 -19.24",
+    "v2": "-1.572 -12 -18.43"
+   },
+   {
+    "_name": "hullL2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-1.541 -12 -18.06",
+    "v1": "-1.041 -12 -18.06",
+    "v2": "-1.041 -11.19 -17.32"
+   },
+   {
+    "_name": "hullL2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-1.541 -12 -18.06",
+    "v1": "-1.041 -11.19 -17.32",
+    "v2": "-1.541 -11.19 -17.32"
+   },
+   {
+    "_name": "hullR2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-1.541 -12 -18.43",
+    "v1": "-1.541 -11.32 -19.24",
+    "v2": "-1.041 -11.32 -19.24"
+   },
+   {
+    "_name": "hullR2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-1.541 -12 -18.43",
+    "v1": "-1.041 -11.32 -19.24",
+    "v2": "-1.041 -12 -18.43"
+   },
+   {
+    "_name": "hullL3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-1.01 -12 -18.06",
+    "v1": "-0.5093 -12 -18.06",
+    "v2": "-0.5093 -11.19 -17.32"
+   },
+   {
+    "_name": "hullL3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-1.01 -12 -18.06",
+    "v1": "-0.5093 -11.19 -17.32",
+    "v2": "-1.01 -11.19 -17.32"
+   },
+   {
+    "_name": "hullR3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-1.01 -12 -18.43",
+    "v1": "-1.01 -11.38 -19.24",
+    "v2": "-0.5093 -11.38 -19.24"
+   },
+   {
+    "_name": "hullR3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-1.01 -12 -18.43",
+    "v1": "-0.5093 -11.38 -19.24",
+    "v2": "-0.5093 -12 -18.43"
+   },
+   {
+    "_name": "hullL4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-0.4783 -12 -18.06",
+    "v1": "0.02214 -12 -18.06",
+    "v2": "0.02214 -11.19 -17.32"
+   },
+   {
+    "_name": "hullL4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-0.4783 -12 -18.06",
+    "v1": "0.02214 -11.19 -17.32",
+    "v2": "-0.4783 -11.19 -17.32"
+   },
+   {
+    "_name": "hullR4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-0.4783 -12 -18.43",
+    "v1": "-0.4783 -11.44 -19.24",
+    "v2": "0.02214 -11.44 -19.24"
+   },
+   {
+    "_name": "hullR4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "-0.4783 -12 -18.43",
+    "v1": "0.02214 -11.44 -19.24",
+    "v2": "0.02214 -12 -18.43"
+   },
+   {
+    "_name": "hullL5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "0.05314 -12 -18.06",
+    "v1": "0.5536 -12 -18.06",
+    "v2": "0.5536 -11.19 -17.32"
+   },
+   {
+    "_name": "hullL5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "0.05314 -12 -18.06",
+    "v1": "0.5536 -11.19 -17.32",
+    "v2": "0.05314 -11.19 -17.32"
+   },
+   {
+    "_name": "hullR5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "0.05314 -12 -18.43",
+    "v1": "0.05314 -11.5 -19.24",
+    "v2": "0.5536 -11.5 -19.24"
+   },
+   {
+    "_name": "hullR5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "0.05314 -12 -18.43",
+    "v1": "0.5536 -11.5 -19.24",
+    "v2": "0.5536 -12 -18.43"
+   },
+   {
+    "_name": "hullL6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "0.5846 -12 -18.06",
+    "v1": "1.085 -12 -18.06",
+    "v2": "1.085 -11.19 -17.32"
+   },
+   {
+    "_name": "hullL6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "0.5846 -12 -18.06",
+    "v1": "1.085 -11.19 -17.32",
+    "v2": "0.5846 -11.19 -17.32"
+   },
+   {
+    "_name": "hullR6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "0.5846 -12 -18.43",
+    "v1": "0.5846 -11.57 -19.24",
+    "v2": "1.085 -11.57 -19.24"
+   },
+   {
+    "_name": "hullR6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "v0": "0.5846 -12 -18.43",
+    "v1": "1.085 -11.57 -19.24",
+    "v2": "1.085 -12 -18.43"
+   },
+   {
+    "_name": "mast0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "-0.93 -11.88 -16.76",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "-0.713 -11.88 -16.83",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "-0.496 -11.88 -16.91",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "-0.279 -11.88 -16.98",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "-0.062 -11.88 -17.06",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "0.155 -11.88 -17.13",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "0.372 -11.88 -17.21",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "0.589 -11.88 -17.28",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "0.806 -11.88 -17.36",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "1.023 -11.88 -17.43",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "1.24 -11.88 -17.5",
+    "radius": 0.1116
+   },
+   {
+    "_name": "mast11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "wreckWood"
+    },
+    "center": "1.457 -11.88 -17.58",
+    "radius": 0.1116
+   },
+   {
+    "_name": "chest_ta",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "1.488 -11.5 -18.99",
+    "v1": "1.488 -11.5 -18.5",
+    "v2": "2.232 -11.5 -18.5"
+   },
+   {
+    "_name": "chest_tb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "1.488 -11.5 -18.99",
+    "v1": "2.232 -11.5 -18.5",
+    "v2": "2.232 -11.5 -18.99"
+   },
+   {
+    "_name": "chest_la",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "1.488 -12 -18.99",
+    "v1": "1.488 -12 -18.5",
+    "v2": "1.488 -11.5 -18.5"
+   },
+   {
+    "_name": "chest_lb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "1.488 -12 -18.99",
+    "v1": "1.488 -11.5 -18.5",
+    "v2": "1.488 -11.5 -18.99"
+   },
+   {
+    "_name": "chest_ra",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "2.232 -12 -18.99",
+    "v1": "2.232 -11.5 -18.99",
+    "v2": "2.232 -11.5 -18.5"
+   },
+   {
+    "_name": "chest_rb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "2.232 -12 -18.99",
+    "v1": "2.232 -11.5 -18.5",
+    "v2": "2.232 -12 -18.5"
+   },
+   {
+    "_name": "chest_fa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "1.488 -12 -18.5",
+    "v1": "2.232 -12 -18.5",
+    "v2": "2.232 -11.5 -18.5"
+   },
+   {
+    "_name": "chest_fb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "1.488 -12 -18.5",
+    "v1": "2.232 -11.5 -18.5",
+    "v2": "1.488 -11.5 -18.5"
+   },
+   {
+    "_name": "chest_ka",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "1.488 -12 -18.99",
+    "v1": "1.488 -11.5 -18.99",
+    "v2": "2.232 -11.5 -18.99"
+   },
+   {
+    "_name": "chest_kb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "chest"
+    },
+    "v0": "1.488 -12 -18.99",
+    "v1": "2.232 -11.5 -18.99",
+    "v2": "2.232 -12 -18.99"
+   },
+   {
+    "_name": "chestGlow",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.86 -11.47 -18.74",
+    "radius": 0.217
+   },
+   {
+    "_name": "coin0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.239 -11.94 -17.8",
+    "radius": 0.0624
+   },
+   {
+    "_name": "coin1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.567 -11.94 -18.44",
+    "radius": 0.0928
+   },
+   {
+    "_name": "coin2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.724 -11.94 -17.64",
+    "radius": 0.0693
+   },
+   {
+    "_name": "coin3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.166 -11.94 -18.32",
+    "radius": 0.09
+   },
+   {
+    "_name": "coin4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.637 -11.94 -18.15",
+    "radius": 0.0745
+   },
+   {
+    "_name": "coin5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.025 -11.94 -18.07",
+    "radius": 0.0823
+   },
+   {
+    "_name": "coin6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.804 -11.94 -17.98",
+    "radius": 0.0796
+   },
+   {
+    "_name": "coin7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.681 -11.94 -17.8",
+    "radius": 0.0558
+   },
+   {
+    "_name": "coin8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.791 -11.94 -18.06",
+    "radius": 0.0665
+   },
+   {
+    "_name": "coin9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.076 -11.94 -17.55",
+    "radius": 0.0972
+   },
+   {
+    "_name": "coin10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.392 -11.94 -18.08",
+    "radius": 0.0561
+   },
+   {
+    "_name": "coin11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.141 -11.94 -18.33",
+    "radius": 0.0639
+   },
+   {
+    "_name": "coin12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.577 -11.94 -17.58",
+    "radius": 0.0797
+   },
+   {
+    "_name": "coin13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.109 -11.94 -18.11",
+    "radius": 0.0853
+   },
+   {
+    "_name": "coin14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.184 -11.94 -18.25",
+    "radius": 0.099
+   },
+   {
+    "_name": "coin15",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.354 -11.94 -17.8",
+    "radius": 0.063
+   },
+   {
+    "_name": "coin16",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.614 -11.94 -18.04",
+    "radius": 0.0956
+   },
+   {
+    "_name": "coin17",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.651 -11.94 -17.73",
+    "radius": 0.075
+   },
+   {
+    "_name": "coin18",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.959 -11.94 -17.47",
+    "radius": 0.0601
+   },
+   {
+    "_name": "coin19",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.051 -11.94 -17.84",
+    "radius": 0.0935
+   },
+   {
+    "_name": "coin20",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.419 -11.94 -17.57",
+    "radius": 0.0975
+   },
+   {
+    "_name": "coin21",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.399 -11.94 -17.88",
+    "radius": 0.0547
+   },
+   {
+    "_name": "coin22",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.214 -11.94 -18.1",
+    "radius": 0.0973
+   },
+   {
+    "_name": "coin23",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.872 -11.94 -18",
+    "radius": 0.0751
+   },
+   {
+    "_name": "coin24",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.179 -11.94 -18.08",
+    "radius": 0.0664
+   },
+   {
+    "_name": "coin25",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.069 -11.94 -18.31",
+    "radius": 0.0874
+   },
+   {
+    "_name": "coin26",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.398 -11.94 -18.17",
+    "radius": 0.0943
+   },
+   {
+    "_name": "coin27",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.006 -11.94 -18.01",
+    "radius": 0.0764
+   },
+   {
+    "_name": "coin28",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.472 -11.94 -18.22",
+    "radius": 0.0737
+   },
+   {
+    "_name": "coin29",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.032 -11.94 -17.56",
+    "radius": 0.0653
+   },
+   {
+    "_name": "coin30",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.205 -11.94 -18.03",
+    "radius": 0.0727
+   },
+   {
+    "_name": "coin31",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.796 -11.94 -17.72",
+    "radius": 0.0575
+   },
+   {
+    "_name": "coin32",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.525 -11.94 -17.8",
+    "radius": 0.071
+   },
+   {
+    "_name": "coin33",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.301 -11.94 -17.68",
+    "radius": 0.0711
+   },
+   {
+    "_name": "coin34",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.034 -11.94 -17.69",
+    "radius": 0.0513
+   },
+   {
+    "_name": "coin35",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.759 -11.94 -18.3",
+    "radius": 0.0621
+   },
+   {
+    "_name": "coin36",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.104 -11.94 -17.94",
+    "radius": 0.0641
+   },
+   {
+    "_name": "coin37",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.626 -11.94 -18.43",
+    "radius": 0.0702
+   },
+   {
+    "_name": "coin38",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "2.559 -11.94 -17.99",
+    "radius": 0.0825
+   },
+   {
+    "_name": "coin39",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "gold"
+    },
+    "center": "1.594 -11.94 -17.87",
+    "radius": 0.0833
+   },
+   {
+    "_name": "coral0_0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "-3.184 -11.76 -16.56",
+    "radius": 0.1914
+   },
+   {
+    "_name": "coral0_1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "-2.793 -11.83 -16.2",
+    "radius": 0.1365
+   },
+   {
+    "_name": "coral0_2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "-3.207 -11.49 -16.59",
+    "radius": 0.1489
+   },
+   {
+    "_name": "coral0_3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "-3.193 -11.45 -16.33",
+    "radius": 0.2145
+   },
+   {
+    "_name": "coral0_4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "-3.46 -11.48 -16.62",
+    "radius": 0.19
+   },
+   {
+    "_name": "coral0_5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "-2.932 -11.8 -16.46",
+    "radius": 0.1417
+   },
+   {
+    "_name": "coral0_6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "-3.081 -11.64 -16.44",
+    "radius": 0.1877
+   },
+   {
+    "_name": "coral0_7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "-3.107 -11.58 -16.47",
+    "radius": 0.1251
+   },
+   {
+    "_name": "coral0_8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "-3.452 -11.67 -16.15",
+    "radius": 0.1608
+   },
+   {
+    "_name": "coral1_0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "3.14 -11.59 -16.5",
+    "radius": 0.1397
+   },
+   {
+    "_name": "coral1_1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "2.521 -11.86 -16.83",
+    "radius": 0.118
+   },
+   {
+    "_name": "coral1_2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "3.148 -11.87 -16.95",
+    "radius": 0.2063
+   },
+   {
+    "_name": "coral1_3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "2.588 -11.94 -17.06",
+    "radius": 0.1432
+   },
+   {
+    "_name": "coral1_4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "2.783 -11.82 -16.49",
+    "radius": 0.1252
+   },
+   {
+    "_name": "coral1_5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "2.912 -11.53 -16.6",
+    "radius": 0.1572
+   },
+   {
+    "_name": "coral1_6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "2.664 -11.86 -17.05",
+    "radius": 0.1805
+   },
+   {
+    "_name": "coral1_7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "2.985 -11.57 -16.72",
+    "radius": 0.1802
+   },
+   {
+    "_name": "coral1_8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "2.512 -11.45 -16.82",
+    "radius": 0.1593
+   },
+   {
+    "_name": "coral2_0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-0.5006 -11.58 -19.77",
+    "radius": 0.1233
+   },
+   {
+    "_name": "coral2_1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-0.4024 -11.61 -19.66",
+    "radius": 0.1371
+   },
+   {
+    "_name": "coral2_2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-0.459 -11.85 -19.9",
+    "radius": 0.1218
+   },
+   {
+    "_name": "coral2_3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-0.02711 -11.7 -19.62",
+    "radius": 0.1918
+   },
+   {
+    "_name": "coral2_4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-0.1783 -11.85 -20.15",
+    "radius": 0.16
+   },
+   {
+    "_name": "coral2_5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-0.3223 -11.75 -20.1",
+    "radius": 0.1388
+   },
+   {
+    "_name": "coral2_6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-0.5403 -11.78 -19.74",
+    "radius": 0.1241
+   },
+   {
+    "_name": "coral2_7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-0.0143 -11.81 -20.08",
+    "radius": 0.1334
+   },
+   {
+    "_name": "coral2_8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-0.6677 -11.9 -19.94",
+    "radius": 0.1232
+   },
+   {
+    "_name": "coral3_0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "3.421 -11.81 -20.15",
+    "radius": 0.1472
+   },
+   {
+    "_name": "coral3_1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "3.455 -11.63 -20.16",
+    "radius": 0.1991
+   },
+   {
+    "_name": "coral3_2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "3.42 -11.67 -19.74",
+    "radius": 0.2088
+   },
+   {
+    "_name": "coral3_3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "3.414 -11.9 -20.32",
+    "radius": 0.1627
+   },
+   {
+    "_name": "coral3_4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "3.463 -11.6 -19.97",
+    "radius": 0.1841
+   },
+   {
+    "_name": "coral3_5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "3.106 -11.7 -20.16",
+    "radius": 0.1536
+   },
+   {
+    "_name": "coral3_6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "3.2 -11.66 -19.8",
+    "radius": 0.1955
+   },
+   {
+    "_name": "coral3_7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "3.325 -11.78 -20.16",
+    "radius": 0.1192
+   },
+   {
+    "_name": "coral3_8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralPink"
+    },
+    "center": "2.8 -11.8 -19.92",
+    "radius": 0.1987
+   },
+   {
+    "_name": "coral4_0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-3.582 -11.9 -19.76",
+    "radius": 0.1818
+   },
+   {
+    "_name": "coral4_1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-3.635 -11.72 -19.8",
+    "radius": 0.1265
+   },
+   {
+    "_name": "coral4_2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-3.63 -11.75 -19.71",
+    "radius": 0.1757
+   },
+   {
+    "_name": "coral4_3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-3.482 -11.6 -19.7",
+    "radius": 0.1368
+   },
+   {
+    "_name": "coral4_4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-3.514 -11.58 -19.6",
+    "radius": 0.2122
+   },
+   {
+    "_name": "coral4_5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-3.31 -11.89 -19.48",
+    "radius": 0.1745
+   },
+   {
+    "_name": "coral4_6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-3.077 -11.93 -19.91",
+    "radius": 0.1348
+   },
+   {
+    "_name": "coral4_7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-3.123 -11.73 -19.8",
+    "radius": 0.1607
+   },
+   {
+    "_name": "coral4_8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "coralOrange"
+    },
+    "center": "-3.146 -11.74 -19.91",
+    "radius": 0.1459
+   },
+   {
+    "_name": "kelp0",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "-0.5696 -12 -19.61",
+    "v1": "-0.3836 -12 -19.61",
+    "v2": "-0.5156 -9.933 -19.54"
+   },
+   {
+    "_name": "kelp1",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "3.264 -12 -18.32",
+    "v1": "3.45 -12 -18.32",
+    "v2": "3.623 -10.46 -18.26"
+   },
+   {
+    "_name": "kelp2",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "-3.763 -12 -18.27",
+    "v1": "-3.577 -12 -18.27",
+    "v2": "-3.514 -10.88 -18.21"
+   },
+   {
+    "_name": "kelp3",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "-0.2308 -12 -18.72",
+    "v1": "-0.04475 -12 -18.72",
+    "v2": "-0.1012 -10.31 -18.66"
+   },
+   {
+    "_name": "kelp4",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "3.388 -12 -18.53",
+    "v1": "3.574 -12 -18.53",
+    "v2": "3.619 -10.46 -18.46"
+   },
+   {
+    "_name": "kelp5",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "1.782 -12 -19.96",
+    "v1": "1.968 -12 -19.96",
+    "v2": "1.934 -10.65 -19.9"
+   },
+   {
+    "_name": "kelp6",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "-2.112 -12 -20.13",
+    "v1": "-1.926 -12 -20.13",
+    "v2": "-2.174 -9.903 -20.07"
+   },
+   {
+    "_name": "kelp7",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "0.9684 -12 -16.49",
+    "v1": "1.154 -12 -16.49",
+    "v2": "0.8054 -10.33 -16.43"
+   },
+   {
+    "_name": "kelp8",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "-3.065 -12 -20.22",
+    "v1": "-2.879 -12 -20.22",
+    "v2": "-2.833 -10.22 -20.16"
+   },
+   {
+    "_name": "kelp9",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "-0.6876 -12 -16.12",
+    "v1": "-0.5018 -12 -16.12",
+    "v2": "-0.4783 -10.9 -16.05"
+   },
+   {
+    "_name": "kelp10",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "-3.324 -12 -19.52",
+    "v1": "-3.138 -12 -19.52",
+    "v2": "-3.463 -9.839 -19.46"
+   },
+   {
+    "_name": "kelp11",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "1.839 -12 -19.77",
+    "v1": "2.025 -12 -19.77",
+    "v2": "1.701 -10.17 -19.7"
+   },
+   {
+    "_name": "kelp12",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "-3.458 -12 -16.28",
+    "v1": "-3.272 -12 -16.28",
+    "v2": "-3.624 -10.91 -16.21"
+   },
+   {
+    "_name": "kelp13",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "kelp"
+    },
+    "v0": "1.032 -12 -18.45",
+    "v1": "1.218 -12 -18.45",
+    "v2": "1.038 -11.06 -18.39"
+   },
+   {
+    "_name": "fish0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "fishBlue"
+    },
+    "center": "2.111 -9.827 -18.62",
+    "radius": 0.1364
+   },
+   {
+    "_name": "fishTail0",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "fishBlue"
+    },
+    "v0": "2.235 -9.827 -18.62",
+    "v1": "2.452 -9.691 -18.62",
+    "v2": "2.452 -9.963 -18.62"
+   },
+   {
+    "_name": "fish1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "fish"
+    },
+    "center": "-0.7552 -10.83 -18.8",
+    "radius": 0.1364
+   },
+   {
+    "_name": "fishTail1",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "fish"
+    },
+    "v0": "-0.6312 -10.83 -18.8",
+    "v1": "-0.4142 -10.7 -18.8",
+    "v2": "-0.4142 -10.97 -18.8"
+   },
+   {
+    "_name": "fish2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "fishBlue"
+    },
+    "center": "1.238 -9.55 -16.69",
+    "radius": 0.1364
+   },
+   {
+    "_name": "fishTail2",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "fishBlue"
+    },
+    "v0": "1.362 -9.55 -16.69",
+    "v1": "1.579 -9.414 -16.69",
+    "v2": "1.579 -9.687 -16.69"
+   },
+   {
+    "_name": "fish3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "fish"
+    },
+    "center": "-1.557 -10.64 -17.7",
+    "radius": 0.1364
+   },
+   {
+    "_name": "fishTail3",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "fish"
+    },
+    "v0": "-1.433 -10.64 -17.7",
+    "v1": "-1.216 -10.5 -17.7",
+    "v2": "-1.216 -10.77 -17.7"
+   },
+   {
+    "_name": "fish4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "fishBlue"
+    },
+    "center": "0.868 -10.15 -16.58",
+    "radius": 0.1364
+   },
+   {
+    "_name": "fishTail4",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "fishBlue"
+    },
+    "v0": "0.992 -10.15 -16.58",
+    "v1": "1.209 -10.01 -16.58",
+    "v2": "1.209 -10.28 -16.58"
+   },
+   {
+    "_name": "fish5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "fish"
+    },
+    "center": "-0.4739 -10.1 -16.56",
+    "radius": 0.1364
+   },
+   {
+    "_name": "fishTail5",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "fish"
+    },
+    "v0": "-0.3499 -10.1 -16.56",
+    "v1": "-0.1329 -9.96 -16.56",
+    "v2": "-0.1329 -10.23 -16.56"
+   },
+   {
+    "_name": "fish6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "fishBlue"
+    },
+    "center": "-2.25 -10.07 -19.8",
+    "radius": 0.1364
+   },
+   {
+    "_name": "fishTail6",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "fishBlue"
+    },
+    "v0": "-2.126 -10.07 -19.8",
+    "v1": "-1.909 -9.93 -19.8",
+    "v2": "-1.909 -10.2 -19.8"
+   },
+   {
+    "_name": "mirageFloora",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "hazeLow"
+    },
+    "v0": "-40 30 -80",
+    "v1": "40 30 -80",
+    "v2": "40 30 -101"
+   },
+   {
+    "_name": "mirageFloorb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "hazeLow"
+    },
+    "v0": "-40 30 -80",
+    "v1": "40 30 -101",
+    "v2": "-40 30 -101"
+   },
+   {
+    "_name": "mirageBacka",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "hazeLow"
+    },
+    "v0": "-60 30 -101",
+    "v1": "60 30 -101",
+    "v2": "60 64 -101"
+   },
+   {
+    "_name": "mirageBackb",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "hazeLow"
+    },
+    "v0": "-60 30 -101",
+    "v1": "60 64 -101",
+    "v2": "-60 64 -101"
+   },
+   {
+    "_name": "mirageBackSeaa",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "hazeHigh"
+    },
+    "v0": "-60 64 -101",
+    "v1": "60 64 -101",
+    "v2": "60 90 -101"
+   },
+   {
+    "_name": "mirageBackSeab",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "hazeHigh"
+    },
+    "v0": "-60 64 -101",
+    "v1": "60 90 -101",
+    "v2": "-60 90 -101"
+   },
+   {
+    "_name": "ghostHullF0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-12 58.2 -92",
+    "v1": "-12 59 -94",
+    "v2": "-9.6 60.24 -94"
+   },
+   {
+    "_name": "ghostHullF0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-12 58.2 -92",
+    "v1": "-9.6 60.24 -94",
+    "v2": "-9.6 58.45 -92"
+   },
+   {
+    "_name": "ghostHullF1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-9.6 58.45 -92",
+    "v1": "-9.6 60.24 -94",
+    "v2": "-7.2 61.35 -94"
+   },
+   {
+    "_name": "ghostHullF1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-9.6 58.45 -92",
+    "v1": "-7.2 61.35 -94",
+    "v2": "-7.2 58.67 -92"
+   },
+   {
+    "_name": "ghostHullF2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-7.2 58.67 -92",
+    "v1": "-7.2 61.35 -94",
+    "v2": "-4.8 62.24 -94"
+   },
+   {
+    "_name": "ghostHullF2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-7.2 58.67 -92",
+    "v1": "-4.8 62.24 -94",
+    "v2": "-4.8 58.85 -92"
+   },
+   {
+    "_name": "ghostHullF3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-4.8 58.85 -92",
+    "v1": "-4.8 62.24 -94",
+    "v2": "-2.4 62.8 -94"
+   },
+   {
+    "_name": "ghostHullF3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-4.8 58.85 -92",
+    "v1": "-2.4 62.8 -94",
+    "v2": "-2.4 58.96 -92"
+   },
+   {
+    "_name": "ghostHullF4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-2.4 58.96 -92",
+    "v1": "-2.4 62.8 -94",
+    "v2": "-4.441e-16 63 -94"
+   },
+   {
+    "_name": "ghostHullF4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "-2.4 58.96 -92",
+    "v1": "-4.441e-16 63 -94",
+    "v2": "-4.441e-16 59 -92"
+   },
+   {
+    "_name": "ghostHullF5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "0 59 -92",
+    "v1": "0 63 -94",
+    "v2": "2.4 62.8 -94"
+   },
+   {
+    "_name": "ghostHullF5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "0 59 -92",
+    "v1": "2.4 62.8 -94",
+    "v2": "2.4 58.96 -92"
+   },
+   {
+    "_name": "ghostHullF6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "2.4 58.96 -92",
+    "v1": "2.4 62.8 -94",
+    "v2": "4.8 62.24 -94"
+   },
+   {
+    "_name": "ghostHullF6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "2.4 58.96 -92",
+    "v1": "4.8 62.24 -94",
+    "v2": "4.8 58.85 -92"
+   },
+   {
+    "_name": "ghostHullF7a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "4.8 58.85 -92",
+    "v1": "4.8 62.24 -94",
+    "v2": "7.2 61.35 -94"
+   },
+   {
+    "_name": "ghostHullF7b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "4.8 58.85 -92",
+    "v1": "7.2 61.35 -94",
+    "v2": "7.2 58.67 -92"
+   },
+   {
+    "_name": "ghostHullF8a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "7.2 58.67 -92",
+    "v1": "7.2 61.35 -94",
+    "v2": "9.6 60.24 -94"
+   },
+   {
+    "_name": "ghostHullF8b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "7.2 58.67 -92",
+    "v1": "9.6 60.24 -94",
+    "v2": "9.6 58.45 -92"
+   },
+   {
+    "_name": "ghostHullF9a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "9.6 58.45 -92",
+    "v1": "9.6 60.24 -94",
+    "v2": "12 59 -94"
+   },
+   {
+    "_name": "ghostHullF9b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "v0": "9.6 58.45 -92",
+    "v1": "12 59 -94",
+    "v2": "12 58.2 -92"
+   },
+   {
+    "_name": "ghostMast0_0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 58 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 57.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 57 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 56.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 56 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 55.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 55 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 54.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 54 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 53.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 53 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 52.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 52 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 51.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 51 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_15",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 50.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_16",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 50 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_17",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 49.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_18",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 49 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_19",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 48.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_20",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 48 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_21",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 47.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_22",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 47 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_23",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 46.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_24",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 46 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_25",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 45.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_26",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 45 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_27",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 44.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_28",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 44 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_29",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 43.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_30",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 43 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_31",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 42.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_32",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 42 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast0_33",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-6 41.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostSail0_0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "-8.6 55 -94.2",
+    "v1": "-3.4 55 -94.2",
+    "v2": "-3.66 48.88 -93.4"
+   },
+   {
+    "_name": "ghostSail0_0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "-8.6 55 -94.2",
+    "v1": "-3.66 48.88 -93.4",
+    "v2": "-8.34 48.88 -93.4"
+   },
+   {
+    "_name": "ghostSail0_1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "-8.1 47.35 -93.6",
+    "v1": "-3.9 47.35 -93.6",
+    "v2": "-4.11 41.23 -93.4"
+   },
+   {
+    "_name": "ghostSail0_1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "-8.1 47.35 -93.6",
+    "v1": "-4.11 41.23 -93.4",
+    "v2": "-7.89 41.23 -93.4"
+   },
+   {
+    "_name": "ghostMast1_0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 58 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 57.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 57 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 56.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 56 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 55.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 55 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 54.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 54 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 53.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 53 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 52.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 52 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 51.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 51 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_15",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 50.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_16",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 50 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_17",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 49.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_18",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 49 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_19",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 48.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_20",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 48 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_21",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 47.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_22",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 47 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_23",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 46.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_24",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 46 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_25",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 45.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_26",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 45 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_27",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 44.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_28",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 44 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_29",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 43.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_30",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 43 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_31",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 42.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_32",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 42 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_33",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 41.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_34",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 41 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_35",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 40.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_36",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 40 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_37",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 39.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_38",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 39 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_39",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 38.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_40",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 38 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_41",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 37.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_42",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 37 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast1_43",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "0 36.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostSail1_0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "-2.6 55 -94.2",
+    "v1": "2.6 55 -94.2",
+    "v2": "2.34 47.08 -93.4"
+   },
+   {
+    "_name": "ghostSail1_0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "-2.6 55 -94.2",
+    "v1": "2.34 47.08 -93.4",
+    "v2": "-2.34 47.08 -93.4"
+   },
+   {
+    "_name": "ghostSail1_1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "-2.1 45.1 -93.6",
+    "v1": "2.1 45.1 -93.6",
+    "v2": "1.89 37.18 -93.4"
+   },
+   {
+    "_name": "ghostSail1_1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "-2.1 45.1 -93.6",
+    "v1": "1.89 37.18 -93.4",
+    "v2": "-1.89 37.18 -93.4"
+   },
+   {
+    "_name": "ghostMast2_0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 58 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 57.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 57 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 56.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 56 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 55.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 55 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 54.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 54 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 53.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 53 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 52.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 52 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 51.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 51 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_15",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 50.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_16",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 50 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_17",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 49.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_18",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 49 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_19",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 48.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_20",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 48 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_21",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 47.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_22",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 47 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_23",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 46.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_24",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 46 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_25",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 45.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_26",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 45 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_27",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 44.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_28",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 44 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_29",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 43.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_30",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 43 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostMast2_31",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "6 42.5 -94.5",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostSail2_0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "3.4 55 -94.2",
+    "v1": "8.6 55 -94.2",
+    "v2": "8.34 49.24 -93.4"
+   },
+   {
+    "_name": "ghostSail2_0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "3.4 55 -94.2",
+    "v1": "8.34 49.24 -93.4",
+    "v2": "3.66 49.24 -93.4"
+   },
+   {
+    "_name": "ghostSail2_1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "3.9 47.8 -93.6",
+    "v1": "8.1 47.8 -93.6",
+    "v2": "7.89 42.04 -93.4"
+   },
+   {
+    "_name": "ghostSail2_1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostSail"
+    },
+    "v0": "3.9 47.8 -93.6",
+    "v1": "7.89 42.04 -93.4",
+    "v2": "4.11 42.04 -93.4"
+   },
+   {
+    "_name": "ghostPalm0_t0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-22 58 -98",
+    "radius": 0.45
+   },
+   {
+    "_name": "ghostPalm0_t1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.99 57.29 -98",
+    "radius": 0.4357
+   },
+   {
+    "_name": "ghostPalm0_t2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.97 56.57 -98",
+    "radius": 0.4214
+   },
+   {
+    "_name": "ghostPalm0_t3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.93 55.86 -98",
+    "radius": 0.4071
+   },
+   {
+    "_name": "ghostPalm0_t4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.88 55.14 -98",
+    "radius": 0.3929
+   },
+   {
+    "_name": "ghostPalm0_t5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.81 54.43 -98",
+    "radius": 0.3786
+   },
+   {
+    "_name": "ghostPalm0_t6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.72 53.71 -98",
+    "radius": 0.3643
+   },
+   {
+    "_name": "ghostPalm0_t7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.62 53 -98",
+    "radius": 0.35
+   },
+   {
+    "_name": "ghostPalm0_t8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.51 52.29 -98",
+    "radius": 0.3357
+   },
+   {
+    "_name": "ghostPalm0_t9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.38 51.57 -98",
+    "radius": 0.3214
+   },
+   {
+    "_name": "ghostPalm0_t10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.23 50.86 -98",
+    "radius": 0.3071
+   },
+   {
+    "_name": "ghostPalm0_t11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-21.07 50.14 -98",
+    "radius": 0.2929
+   },
+   {
+    "_name": "ghostPalm0_t12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-20.9 49.43 -98",
+    "radius": 0.2786
+   },
+   {
+    "_name": "ghostPalm0_t13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-20.71 48.71 -98",
+    "radius": 0.2643
+   },
+   {
+    "_name": "ghostPalm0_t14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "-20.5 48 -98",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostPalm0_f0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-18.66 47.4 -96.49",
+    "v2": "-16.49 49.8 -96.76"
+   },
+   {
+    "_name": "ghostPalm0_f0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-16.49 49.8 -96.76",
+    "v2": "-18.13 47.4 -98.21"
+   },
+   {
+    "_name": "ghostPalm0_f1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-20.54 47.4 -95.62",
+    "v2": "-18.97 49.8 -94.09"
+   },
+   {
+    "_name": "ghostPalm0_f1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-18.97 49.8 -94.09",
+    "v2": "-18.86 47.4 -96.28"
+   },
+   {
+    "_name": "ghostPalm0_f2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-22.38 47.4 -96.55",
+    "v2": "-22.6 49.8 -94.36"
+   },
+   {
+    "_name": "ghostPalm0_f2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-22.6 49.8 -94.36",
+    "v2": "-20.82 47.4 -95.65"
+   },
+   {
+    "_name": "ghostPalm0_f3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-22.81 47.4 -98.56",
+    "v2": "-24.65 49.8 -97.38"
+   },
+   {
+    "_name": "ghostPalm0_f3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-24.65 49.8 -97.38",
+    "v2": "-22.54 47.4 -96.78"
+   },
+   {
+    "_name": "ghostPalm0_f4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-21.5 47.4 -100.2",
+    "v2": "-23.58 49.8 -100.9"
+   },
+   {
+    "_name": "ghostPalm0_f4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-23.58 49.8 -100.9",
+    "v2": "-22.72 47.4 -98.84"
+   },
+   {
+    "_name": "ghostPalm0_f5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-19.44 47.4 -100.1",
+    "v2": "-20.18 49.8 -102.2"
+   },
+   {
+    "_name": "ghostPalm0_f5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-20.18 49.8 -102.2",
+    "v2": "-21.23 47.4 -100.3"
+   },
+   {
+    "_name": "ghostPalm0_f6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-18.17 47.4 -98.49",
+    "v2": "-17.03 49.8 -100.4"
+   },
+   {
+    "_name": "ghostPalm0_f6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "-20.5 48 -98",
+    "v1": "-17.03 49.8 -100.4",
+    "v2": "-19.19 47.4 -99.98"
+   },
+   {
+    "_name": "ghostPalm1_t0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "19 58 -100",
+    "radius": 0.45
+   },
+   {
+    "_name": "ghostPalm1_t1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.99 57.29 -100",
+    "radius": 0.4357
+   },
+   {
+    "_name": "ghostPalm1_t2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.97 56.57 -100",
+    "radius": 0.4214
+   },
+   {
+    "_name": "ghostPalm1_t3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.93 55.86 -100",
+    "radius": 0.4071
+   },
+   {
+    "_name": "ghostPalm1_t4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.88 55.14 -100",
+    "radius": 0.3929
+   },
+   {
+    "_name": "ghostPalm1_t5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.81 54.43 -100",
+    "radius": 0.3786
+   },
+   {
+    "_name": "ghostPalm1_t6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.72 53.71 -100",
+    "radius": 0.3643
+   },
+   {
+    "_name": "ghostPalm1_t7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.62 53 -100",
+    "radius": 0.35
+   },
+   {
+    "_name": "ghostPalm1_t8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.51 52.29 -100",
+    "radius": 0.3357
+   },
+   {
+    "_name": "ghostPalm1_t9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.38 51.57 -100",
+    "radius": 0.3214
+   },
+   {
+    "_name": "ghostPalm1_t10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.23 50.86 -100",
+    "radius": 0.3071
+   },
+   {
+    "_name": "ghostPalm1_t11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "18.07 50.14 -100",
+    "radius": 0.2929
+   },
+   {
+    "_name": "ghostPalm1_t12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "17.9 49.43 -100",
+    "radius": 0.2786
+   },
+   {
+    "_name": "ghostPalm1_t13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "17.71 48.71 -100",
+    "radius": 0.2643
+   },
+   {
+    "_name": "ghostPalm1_t14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "17.5 48 -100",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostPalm1_f0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "19.34 47.4 -98.49",
+    "v2": "21.51 49.8 -98.76"
+   },
+   {
+    "_name": "ghostPalm1_f0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "21.51 49.8 -98.76",
+    "v2": "19.87 47.4 -100.2"
+   },
+   {
+    "_name": "ghostPalm1_f1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "17.46 47.4 -97.62",
+    "v2": "19.03 49.8 -96.09"
+   },
+   {
+    "_name": "ghostPalm1_f1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "19.03 49.8 -96.09",
+    "v2": "19.14 47.4 -98.28"
+   },
+   {
+    "_name": "ghostPalm1_f2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "15.62 47.4 -98.55",
+    "v2": "15.4 49.8 -96.36"
+   },
+   {
+    "_name": "ghostPalm1_f2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "15.4 49.8 -96.36",
+    "v2": "17.18 47.4 -97.65"
+   },
+   {
+    "_name": "ghostPalm1_f3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "15.19 47.4 -100.6",
+    "v2": "13.35 49.8 -99.38"
+   },
+   {
+    "_name": "ghostPalm1_f3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "13.35 49.8 -99.38",
+    "v2": "15.46 47.4 -98.78"
+   },
+   {
+    "_name": "ghostPalm1_f4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "16.5 47.4 -102.2",
+    "v2": "14.42 49.8 -102.9"
+   },
+   {
+    "_name": "ghostPalm1_f4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "14.42 49.8 -102.9",
+    "v2": "15.28 47.4 -100.8"
+   },
+   {
+    "_name": "ghostPalm1_f5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "18.56 47.4 -102.1",
+    "v2": "17.82 49.8 -104.2"
+   },
+   {
+    "_name": "ghostPalm1_f5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "17.82 49.8 -104.2",
+    "v2": "16.77 47.4 -102.3"
+   },
+   {
+    "_name": "ghostPalm1_f6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "19.83 47.4 -100.5",
+    "v2": "20.97 49.8 -102.4"
+   },
+   {
+    "_name": "ghostPalm1_f6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "17.5 48 -100",
+    "v1": "20.97 49.8 -102.4",
+    "v2": "18.81 47.4 -102"
+   },
+   {
+    "_name": "ghostPalm2_t0",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24 58 -90",
+    "radius": 0.45
+   },
+   {
+    "_name": "ghostPalm2_t1",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.01 57.29 -90",
+    "radius": 0.4357
+   },
+   {
+    "_name": "ghostPalm2_t2",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.03 56.57 -90",
+    "radius": 0.4214
+   },
+   {
+    "_name": "ghostPalm2_t3",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.07 55.86 -90",
+    "radius": 0.4071
+   },
+   {
+    "_name": "ghostPalm2_t4",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.12 55.14 -90",
+    "radius": 0.3929
+   },
+   {
+    "_name": "ghostPalm2_t5",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.19 54.43 -90",
+    "radius": 0.3786
+   },
+   {
+    "_name": "ghostPalm2_t6",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.28 53.71 -90",
+    "radius": 0.3643
+   },
+   {
+    "_name": "ghostPalm2_t7",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.38 53 -90",
+    "radius": 0.35
+   },
+   {
+    "_name": "ghostPalm2_t8",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.49 52.29 -90",
+    "radius": 0.3357
+   },
+   {
+    "_name": "ghostPalm2_t9",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.62 51.57 -90",
+    "radius": 0.3214
+   },
+   {
+    "_name": "ghostPalm2_t10",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.77 50.86 -90",
+    "radius": 0.3071
+   },
+   {
+    "_name": "ghostPalm2_t11",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "24.93 50.14 -90",
+    "radius": 0.2929
+   },
+   {
+    "_name": "ghostPalm2_t12",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "25.1 49.43 -90",
+    "radius": 0.2786
+   },
+   {
+    "_name": "ghostPalm2_t13",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "25.29 48.71 -90",
+    "radius": 0.2643
+   },
+   {
+    "_name": "ghostPalm2_t14",
+    "_type": "sphere",
+    "shader": {
+     "_ref": "ghostHull"
+    },
+    "center": "25.5 48 -90",
+    "radius": 0.25
+   },
+   {
+    "_name": "ghostPalm2_f0a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "27.34 47.4 -88.49",
+    "v2": "29.51 49.8 -88.76"
+   },
+   {
+    "_name": "ghostPalm2_f0b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "29.51 49.8 -88.76",
+    "v2": "27.87 47.4 -90.21"
+   },
+   {
+    "_name": "ghostPalm2_f1a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "25.46 47.4 -87.62",
+    "v2": "27.03 49.8 -86.09"
+   },
+   {
+    "_name": "ghostPalm2_f1b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "27.03 49.8 -86.09",
+    "v2": "27.14 47.4 -88.28"
+   },
+   {
+    "_name": "ghostPalm2_f2a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "23.62 47.4 -88.55",
+    "v2": "23.4 49.8 -86.36"
+   },
+   {
+    "_name": "ghostPalm2_f2b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "23.4 49.8 -86.36",
+    "v2": "25.18 47.4 -87.65"
+   },
+   {
+    "_name": "ghostPalm2_f3a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "23.19 47.4 -90.56",
+    "v2": "21.35 49.8 -89.38"
+   },
+   {
+    "_name": "ghostPalm2_f3b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "21.35 49.8 -89.38",
+    "v2": "23.46 47.4 -88.78"
+   },
+   {
+    "_name": "ghostPalm2_f4a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "24.5 47.4 -92.16",
+    "v2": "22.42 49.8 -92.86"
+   },
+   {
+    "_name": "ghostPalm2_f4b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "22.42 49.8 -92.86",
+    "v2": "23.28 47.4 -90.84"
+   },
+   {
+    "_name": "ghostPalm2_f5a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "26.56 47.4 -92.13",
+    "v2": "25.82 49.8 -94.19"
+   },
+   {
+    "_name": "ghostPalm2_f5b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "25.82 49.8 -94.19",
+    "v2": "24.77 47.4 -92.26"
+   },
+   {
+    "_name": "ghostPalm2_f6a",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "27.83 47.4 -90.49",
+    "v2": "28.97 49.8 -92.36"
+   },
+   {
+    "_name": "ghostPalm2_f6b",
+    "_type": "triangle",
+    "shader": {
+     "_ref": "ghostPalm"
+    },
+    "v0": "25.5 48 -90",
+    "v1": "28.97 49.8 -92.36",
+    "v2": "26.81 47.4 -91.98"
+   }
+  ],
+  "_bgColor": "0.5 0.8 1"
+ }
+}
